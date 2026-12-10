@@ -8,6 +8,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 class StaffUser extends Authenticatable
 {
     public const ROLE_ORGANIZER = 'organizer';
+
     public const ROLE_DOOR_STAFF = 'door_staff';
 
     protected $table = 'staff_users';

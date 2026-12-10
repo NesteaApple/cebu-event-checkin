@@ -8,8 +8,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Registration extends Model
 {
     public const STATUS_CONFIRMED = 'confirmed';
+
     public const STATUS_CHECKED_IN = 'checked_in';
+
     public const STATUS_WAITLISTED = 'waitlisted';
+
     public const STATUS_CANCELLED = 'cancelled';
 
     protected $fillable = [

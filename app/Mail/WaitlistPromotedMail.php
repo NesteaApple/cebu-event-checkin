@@ -30,7 +30,7 @@ class WaitlistPromotedMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Seat Confirmed! You were promoted from the waitlist: ' . $this->registration->event->title,
+            subject: 'Seat Confirmed! You were promoted from the waitlist: '.$this->registration->event->title,
         );
     }
 

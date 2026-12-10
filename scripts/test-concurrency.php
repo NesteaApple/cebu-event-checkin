@@ -19,15 +19,15 @@ $root = dirname(__DIR__);
 require $root.'/vendor/autoload.php';
 
 $app = require $root.'/bootstrap/app.php';
-$kernel = $app->make(Illuminate\Contracts\Console\Kernel::class);
+$kernel = $app->make(Kernel::class);
 $kernel->bootstrap();
 
 use App\Models\Event;
-use App\Models\Registration;
 use App\Models\StaffUser;
 use App\Services\CheckInService;
 use App\Services\RegistrationService;
 use Carbon\Carbon;
+use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Validation\ValidationException;
 
 // Worker mode: invoked as child process
@@ -94,7 +94,7 @@ foreach ($procs as $i => $proc) {
     fclose($pipesList[$i][2]);
     proc_close($proc);
     $data = json_decode(trim($out), true);
-    echo "  Worker {$i}: ".trim($out).($err ? " [ERR: ".trim($err)."]" : '')."\n";
+    echo "  Worker {$i}: ".trim($out).($err ? ' [ERR: '.trim($err).']' : '')."\n";
     if (($data['status'] ?? null) === 'confirmed') {
         $confirmed++;
         $winnerCode = $data['ticket_code'];
@@ -126,7 +126,7 @@ foreach ($procs as $i => $proc) {
     fclose($pipesList[$i][2]);
     proc_close($proc);
     $data = json_decode(trim($out), true);
-    echo "  Scanner {$i}: ".trim($out).($err ? " [ERR: ".trim($err)."]" : '')."\n";
+    echo "  Scanner {$i}: ".trim($out).($err ? ' [ERR: '.trim($err).']' : '')."\n";
     if (($data['outcome'] ?? null) === 'checked_in') {
         $checkedIn++;
     } elseif (($data['outcome'] ?? null) === 'already_checked_in') {

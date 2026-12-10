@@ -30,7 +30,7 @@ class TicketConfirmedMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Your QR Ticket: ' . $this->registration->event->title,
+            subject: 'Your QR Ticket: '.$this->registration->event->title,
         );
     }
 

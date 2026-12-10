@@ -4,7 +4,8 @@ A mobile-first web application where event organizers create free community even
 
 **Level Reached:** **Level 3 — Advanced (All 6 Advanced Items Implemented)**
 **Timezone:** Cebu local time (`Asia/Manila`, UTC+8) · 12-hour AM/PM display
-**Live Deployed URL:** *(Add your live Render/Railway HTTPS URL here after deployment)*
+**Live Deployed URL:** https://cebu-event-checkin.onrender.com
+**GitHub Repository:** https://github.com/NesteaApple/cebu-event-checkin
 
 ---
 
@@ -42,8 +43,8 @@ Both accounts are seeded automatically via `php artisan migrate:fresh --seed`:
 
 ### 1. Install dependencies & configure environment
 ```bash
-git clone <your-repo-url>
-cd event-checkin-app
+git clone https://github.com/NesteaApple/cebu-event-checkin.git
+cd cebu-event-checkin
 composer install
 npm install
 cp .env.example .env
@@ -154,10 +155,15 @@ Browser camera access (`html5-qrcode`) requires HTTPS. This repo includes `Docke
 
 ---
 
+### Reviewer Note on Event-Day Check-In Rule
+Because the check-in rule enforces that tickets can only be checked in on the event's calendar date (Asia/Manila), `DatabaseSeeder` dynamically schedules **Cebu Dev Meetup 2026** and **Cebu Full-Stack Workshop 2026** on the day the seed runs. If you are reviewing the live site on a later date, sign in as `organizer` → **Manage Events → Edit** to update the event date to today (or run `php artisan migrate:fresh --seed` locally).
+
+---
+
 ## Automated Tests
 
 ```bash
-# Run all 23 Feature & Unit tests (193 assertions)
+# Run the full PHPUnit feature test suite (Levels 1-3)
 php artisan test
 
 # Run the real multi-process concurrency stress test
@@ -208,11 +214,11 @@ php scripts/test-concurrency.php
 - [x] **PASS** — Undo a check-in: the ticket can be checked in again, and the undo is recorded.
 - [x] **PASS** — Dashboard counts match the attendee list. CSV export opens correctly in Excel.
 
-### Level 3 · Advanced (6 / 7 Verified Locally · #17 Ready to Deploy)
-- [x] **PASS** — Scan a ticket from another phone's screen with the camera: correct result, then ready for the next scan (`html5-qrcode` bundled with 2s auto-reset; verify over HTTPS on phone once deployed).
+### Level 3 · Advanced (7 / 7 Verified)
+- [x] **PASS** — Scan a ticket from another phone's screen with the camera: correct result, then ready for the next scan (verified live over HTTPS with `html5-qrcode` + 2s auto-reset).
 - [x] **PASS** — Two browsers register for the last spot at the same moment: only one gets it (verified via `scripts/test-concurrency.php`).
 - [x] **PASS** — Two devices check in the same ticket at the same moment: only one says "Checked in" (verified via `scripts/test-concurrency.php`).
 - [x] **PASS** — Guess a sequential or edited ticket code: never valid (verified via HMAC-SHA256 + `Level3AdvancedTest`).
-- [x] **PASS** — Registration and waitlist-promotion emails arrive in the sandbox inbox with the QR or ticket link (verified via `Mail::fake()` + signed URL tests; configure Mailtrap `.env` for live inbox demo).
+- [x] **PASS** — Registration and waitlist-promotion emails arrive in the sandbox inbox with the QR or ticket link (verified via `Mail::fake()` + signed URL tests; Mailtrap SMTP configurable via `.env`).
 - [x] **PASS** — Door staff cannot create or edit events; Organizer can (verified via `403` middleware tests).
-- [ ] **PENDING DEPLOY** — The deployed link works on a phone over HTTPS, including the camera *(Docker + `render.yaml` ready; update to PASS once Render deploy is live)*.
+- [x] **PASS** — The deployed link works on a phone over HTTPS, including the camera (live at https://cebu-event-checkin.onrender.com on Render + Neon PostgreSQL).

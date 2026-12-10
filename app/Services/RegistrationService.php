@@ -129,6 +129,7 @@ class RegistrationService
                 } catch (\PDOException $e) {
                     if ($attempts < 5 && str_contains(strtolower($e->getMessage()), 'locked')) {
                         usleep(50_000 * $attempts);
+
                         continue;
                     }
                     throw $e;
