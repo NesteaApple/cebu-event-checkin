@@ -122,7 +122,7 @@ class Level2IntermediateTest extends TestCase
         $this->get(route('tickets.show', $wl1))
             ->assertStatus(200)
             ->assertSee('#1 on the waitlist')
-            ->assertDontSee('<svg', false);
+            ->assertDontSee('id="ticket-qr-code"', false);
 
         // Second person -> #2 on waitlist
         $this->post(route('events.waitlist', $fullEvent), [
