@@ -18,8 +18,8 @@
         $initials = strtoupper(substr($nameParts[0] ?? 'S', 0, 1) . substr($nameParts[1] ?? '', 0, 1));
     @endphp
 
-    {{-- Brevo-style Fixed Left Sidebar (lg: 1024px+ Desktop) + Smooth Animated Drawer (Mobile & Tablet) --}}
-    <aside class="bg-white border-b lg:border-b-0 lg:border-r border-[#E4E2F2] lg:w-64 lg:min-h-screen lg:sticky lg:top-0 lg:h-screen flex flex-col justify-between shrink-0 z-30">
+    {{-- Brevo-style Fixed Left Sidebar (lg: 1024px+ Desktop) + Sticky Top Header & Smooth Drawer (Mobile & Tablet) --}}
+    <aside class="sticky top-0 bg-white/95 backdrop-blur border-b lg:border-b-0 lg:border-r border-[#E4E2F2] lg:w-64 lg:min-h-screen lg:h-screen flex flex-col justify-between shrink-0 z-30">
         <div class="flex flex-col lg:flex-1 lg:min-h-0">
             {{-- Brand + Mobile/Tablet Toggle --}}
             <div class="px-4 sm:px-5 h-16 flex items-center justify-between border-b border-[#F0EEF9] shrink-0">
@@ -121,7 +121,7 @@
             {{-- Smooth Animated Mobile & Tablet Drawer (< 1024px) --}}
             <div id="staff-mobile-drawer" class="mobile-drawer lg:hidden">
                 <nav class="mobile-drawer-inner">
-                    <div class="p-4 space-y-1 text-sm font-semibold bg-white">
+                    <div class="p-4 space-y-1 text-sm font-semibold bg-white max-h-[calc(100vh-4rem)] overflow-y-auto shadow-lg">
                         <div class="grid gap-1 sm:grid-cols-2">
                             <a href="{{ route('staff.dashboard') }}"
                                data-tour="sidebar-dashboard"
