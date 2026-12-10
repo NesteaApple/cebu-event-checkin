@@ -84,11 +84,13 @@
                 <nav class="mobile-drawer-inner">
                     <div class="pb-4 pt-2 border-t border-white/10 space-y-1.5 text-sm font-semibold">
                         <a href="{{ route('events.index') }}"
+                           data-tour="nav-events"
                            class="flex items-center gap-2.5 px-4 py-2.5 rounded-full transition {{ request()->routeIs('events.*') ? 'bg-white text-[#080C54]' : 'text-indigo-100 hover:bg-white/10' }}">
                             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
                             <span>Events</span>
                         </a>
                         <a href="{{ route('tickets.lookup.form') }}"
+                           data-tour="nav-lookup"
                            class="flex items-center gap-2.5 px-4 py-2.5 rounded-full transition {{ request()->routeIs('tickets.*') ? 'bg-white text-[#080C54]' : 'text-indigo-100 hover:bg-white/10' }}">
                             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/></svg>
                             <span>Find My Ticket</span>
@@ -98,12 +100,14 @@
 
                         @auth('staff')
                             <a href="{{ route('staff.dashboard') }}"
+                               data-tour="nav-staff"
                                class="flex items-center justify-between px-4 py-2.5 rounded-full bg-[#4B42E8] text-white">
                                 <span>Staff Console</span>
                                 <span>→</span>
                             </a>
                         @else
                             <a href="{{ route('staff.login') }}"
+                               data-tour="nav-staff"
                                class="flex items-center gap-2.5 px-4 py-2.5 rounded-full transition {{ request()->routeIs('staff.login') ? 'bg-white text-[#080C54]' : 'bg-white/10 text-white hover:bg-white/20' }}">
                                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                                 <span>Staff Sign In</span>

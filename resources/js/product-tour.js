@@ -152,10 +152,22 @@
         sessionStorage.removeItem('cebu_product_tour');
     }
 
+    function findVisibleTarget(selector) {
+        const nodes = document.querySelectorAll(selector);
+        for (const el of nodes) {
+            const rect = el.getBoundingClientRect();
+            const style = window.getComputedStyle(el);
+            if (rect.width > 0 && rect.height > 0 && style.visibility !== 'hidden' && style.display !== 'none') {
+                return el;
+            }
+        }
+        return null;
+    }
+
     function positionCurrent() {
         if (!spotlight || !popover) return;
         const step = steps[currentIndex];
-        const target = step ? document.querySelector(step.selector) : null;
+        const target = step ? findVisibleTarget(step.selector) : null;
 
         if (!target) {
             spotlight.style.display = 'none';
@@ -220,7 +232,7 @@
             return;
         }
 
-        const target = document.querySelector(step.selector);
+        const target = findVisibleTarget(step.selector);
         if (target) {
             const r = target.getBoundingClientRect();
             const inView = r.top >= 16 && r.bottom <= window.innerHeight - 16;
@@ -246,7 +258,7 @@
 
     function startTour() {
         cleanup();
-        steps = getStepsForPage().filter((s) => document.querySelector(s.selector));
+        steps = getStepsForPage().filter((s) => findVisibleTarget(s.selector) !== null);
         if (!steps.length) return;
 
         currentIndex = 0;

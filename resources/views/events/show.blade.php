@@ -5,7 +5,7 @@
 @section('hero')
     <section class="relative overflow-hidden bg-[#080C54] text-white pb-16 pt-6 sm:pt-9"
              style="background-image: radial-gradient(circle at 82% 10%, rgba(75, 66, 232, 0.45), transparent 52%);">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="hero-stagger max-w-5xl mx-auto px-4 sm:px-6">
             <a href="{{ route('events.index') }}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-200 hover:text-white transition">
                 ← Back to all events
             </a>
@@ -40,7 +40,7 @@
 @section('content')
     <div class="-mt-10 relative z-10 grid gap-6 lg:grid-cols-5">
         {{-- Event Details Elevated White Sheet (2nd on mobile so phone users can register immediately!) --}}
-        <section class="order-2 lg:order-1 lg:col-span-3 rounded-3xl border border-[#E4E2F2] bg-white p-5 sm:p-8 shadow-sm h-fit">
+        <section class="order-2 lg:order-1 lg:col-span-3 min-w-0 rounded-3xl border border-[#E4E2F2] bg-white p-5 sm:p-8 shadow-sm h-fit">
             <h2 class="text-xs font-bold uppercase tracking-wider text-[#64678A]">Schedule &amp; Venue</h2>
 
             <dl class="mt-4 space-y-3">
@@ -90,7 +90,7 @@
         </section>
 
         {{-- AirPortr-style Pill Form Registration Sheet (1st on mobile/tablet for zero-scroll signup!) --}}
-        <section class="order-1 lg:order-2 lg:col-span-2 rounded-3xl border border-[#E4E2F2] bg-white p-5 sm:p-7 shadow-md shadow-indigo-950/5 h-fit" data-tour="registration-card">
+        <section class="order-1 lg:order-2 lg:col-span-2 min-w-0 rounded-3xl border border-[#E4E2F2] bg-white p-5 sm:p-7 shadow-md shadow-indigo-950/5 h-fit" data-tour="registration-card">
             <h2 class="text-xl font-extrabold text-[#111330] tracking-tight">Reserve your pass</h2>
 
             @if ($hasEnded)

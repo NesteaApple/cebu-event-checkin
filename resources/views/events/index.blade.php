@@ -6,8 +6,8 @@
     <section class="relative overflow-hidden bg-[#080C54] text-white pb-16 pt-8 sm:pt-11"
              style="background-image: radial-gradient(circle at 82% 10%, rgba(75, 66, 232, 0.45), transparent 52%), radial-gradient(circle at 12% 90%, rgba(56, 189, 248, 0.16), transparent 45%);">
         <div class="max-w-5xl mx-auto px-4 sm:px-6">
-            <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
-                <div class="max-w-xl">
+            <div class="hero-stagger flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+                <div class="hero-stagger max-w-xl">
                     <div class="flex flex-wrap items-center gap-2">
                         <span class="inline-flex items-center rounded-full bg-white/10 border border-white/15 px-3 py-1 text-xs font-semibold text-[#E6E3FA]">
                             Cebu Time · UTC+8

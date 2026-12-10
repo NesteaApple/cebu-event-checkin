@@ -79,23 +79,30 @@ select {
     overflow-x: clip;
 }
 
-/* Automatically stagger direct children inside main page wrappers */
+/* Automatically stagger hero blocks & direct children inside main page wrappers */
+.hero-stagger > *,
 .page-enter > div > *,
 .page-enter > section,
 .stagger-grid > * {
     animation: chunkEnter 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+.hero-stagger > *:nth-child(1),
 .page-enter > div > *:nth-child(1),
 .stagger-grid > *:nth-child(1) { animation-delay: 0ms; }
+.hero-stagger > *:nth-child(2),
 .page-enter > div > *:nth-child(2),
 .stagger-grid > *:nth-child(2) { animation-delay: 55ms; }
+.hero-stagger > *:nth-child(3),
 .page-enter > div > *:nth-child(3),
 .stagger-grid > *:nth-child(3) { animation-delay: 110ms; }
+.hero-stagger > *:nth-child(4),
 .page-enter > div > *:nth-child(4),
 .stagger-grid > *:nth-child(4) { animation-delay: 165ms; }
+.hero-stagger > *:nth-child(5),
 .page-enter > div > *:nth-child(5),
 .stagger-grid > *:nth-child(5) { animation-delay: 220ms; }
+.hero-stagger > *:nth-child(6),
 .page-enter > div > *:nth-child(6),
 .stagger-grid > *:nth-child(6) { animation-delay: 260ms; }
 

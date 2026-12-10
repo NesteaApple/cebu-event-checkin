@@ -4,7 +4,7 @@
 
 @section('content')
     <div class="grid gap-8 lg:grid-cols-12 items-start">
-        <section class="lg:col-span-7 space-y-5">
+        <section class="lg:col-span-7 min-w-0 space-y-5">
             <div>
                 <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#111330]">Staff Accounts</h1>
                 <p class="mt-1.5 text-sm text-[#64678A] leading-relaxed">
@@ -14,6 +14,7 @@
             </div>
 
             <div class="rounded-3xl border border-[#E4E2F2] bg-white shadow-xs overflow-hidden">
+                <div class="overflow-x-auto">
                 <table class="min-w-full divide-y divide-[#F0EEF9] text-sm">
                     <thead class="bg-[#FAF9FE] text-left text-[11px] font-bold uppercase tracking-wider text-[#64678A]">
                         <tr>
@@ -49,10 +50,11 @@
                         @endforeach
                     </tbody>
                 </table>
+                </div>
             </div>
         </section>
 
-        <section class="lg:col-span-5 rounded-3xl border border-[#E4E2F2] bg-white p-6 sm:p-7 shadow-sm h-fit">
+        <section class="lg:col-span-5 min-w-0 rounded-3xl border border-[#E4E2F2] bg-white p-5 sm:p-7 shadow-sm h-fit">
             <div class="flex items-center gap-3">
                 <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[#E6E3FA] text-[#4B42E8]">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>

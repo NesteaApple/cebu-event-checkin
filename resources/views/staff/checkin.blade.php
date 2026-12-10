@@ -36,14 +36,14 @@
                 No events found in the database.
             </div>
         @else
-            {{-- Balanced 2-Column Door Station Layout --}}
+            {{-- Balanced 2-Column Door Station Layout (min-w-0 prevents mobile overflow) --}}
             <div class="grid gap-6 lg:grid-cols-12 items-start">
 
                 {{-- Left Column (Primary Scanner + Input Station) --}}
-                <div class="lg:col-span-7 space-y-5">
+                <div class="lg:col-span-7 min-w-0 space-y-5">
                     {{-- Active Event Selector + Arrival Progress --}}
                     <form method="GET" action="{{ route('staff.checkin.index') }}"
-                          class="rounded-3xl border border-[#E4E2F2] bg-white p-5 shadow-xs space-y-4" data-tour="checkin-event">
+                          class="rounded-3xl border border-[#E4E2F2] bg-white p-4 sm:p-5 shadow-xs space-y-4 min-w-0" data-tour="checkin-event">
                         <div class="flex items-center justify-between gap-2">
                             <label for="event_selector" class="text-[11px] font-bold uppercase tracking-wider text-[#64678A]">
                                 Active Event
@@ -53,9 +53,9 @@
                             @endif
                         </div>
 
-                        <div class="flex flex-col sm:flex-row gap-2.5">
+                        <div class="flex flex-col sm:flex-row gap-2.5 min-w-0">
                             <select id="event_selector" name="event_id" onchange="this.form.submit()"
-                                    class="flex-1 min-w-0 rounded-full border border-[#E4E2F2] bg-[#FAF9FE] px-4 py-3 text-sm font-bold text-[#111330] focus:outline-none focus:ring-2 focus:ring-[#4B42E8]">
+                                    class="w-full max-w-full sm:flex-1 min-w-0 truncate rounded-full border border-[#E4E2F2] bg-[#FAF9FE] px-4 py-3 text-sm font-bold text-[#111330] focus:outline-none focus:ring-2 focus:ring-[#4B42E8]">
                                 @foreach ($events as $ev)
                                     <option value="{{ $ev->id }}" @selected($selectedEvent && $selectedEvent->id === $ev->id)>
                                         {{ $ev->title }} — {{ $ev->formattedDate() }} ({{ strtoupper($ev->status) }})
@@ -200,7 +200,7 @@
                 </div>
 
                 {{-- Right Column (Status Guide + Live Recent Scans Feed) --}}
-                <div class="lg:col-span-5 space-y-5">
+                <div class="lg:col-span-5 min-w-0 space-y-5">
                     <section class="rounded-3xl border border-[#E4E2F2] bg-white p-6 shadow-xs space-y-3.5">
                         <h2 class="text-xs font-bold uppercase tracking-wider text-[#64678A]">Door Status Guide</h2>
                         <div class="space-y-2.5 text-xs">

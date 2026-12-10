@@ -124,16 +124,19 @@
                     <div class="p-4 space-y-1 text-sm font-semibold bg-white">
                         <div class="grid gap-1 sm:grid-cols-2">
                             <a href="{{ route('staff.dashboard') }}"
+                               data-tour="sidebar-dashboard"
                                class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('staff.dashboard') ? 'bg-[#E6E3FA] text-[#080C54]' : 'text-[#4B4E6D] hover:bg-[#F3F2FA]' }}">
                                 <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
                                 <span>Dashboard</span>
                             </a>
                             <a href="{{ route('staff.checkin.index') }}"
+                               data-tour="sidebar-checkin"
                                class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('staff.checkin.*') ? 'bg-[#E6E3FA] text-[#080C54]' : 'text-[#4B4E6D] hover:bg-[#F3F2FA]' }}">
                                 <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M9 12l2 2 4-4"/></svg>
                                 <span>Door Check-in</span>
                             </a>
                             <a href="{{ route('staff.attendees.default') }}"
+                               data-tour="sidebar-attendees"
                                class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('staff.attendees.*') ? 'bg-[#E6E3FA] text-[#080C54]' : 'text-[#4B4E6D] hover:bg-[#F3F2FA]' }}">
                                 <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
                                 <span>Attendees</span>
@@ -141,16 +144,19 @@
 
                             @if ($staffUser->isOrganizer())
                                 <a href="{{ route('staff.events.index') }}"
+                                   data-tour="sidebar-events"
                                    class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('staff.events.*') ? 'bg-[#E6E3FA] text-[#080C54]' : 'text-[#4B4E6D] hover:bg-[#F3F2FA]' }}">
                                     <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
                                     <span>Manage Events</span>
                                 </a>
                                 <a href="{{ route('staff.users.index') }}"
+                                   data-tour="sidebar-staff"
                                    class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('staff.users.*') ? 'bg-[#E6E3FA] text-[#080C54]' : 'text-[#4B4E6D] hover:bg-[#F3F2FA]' }}">
                                     <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                                     <span>Staff Accounts</span>
                                 </a>
                                 <a href="{{ route('staff.audit-logs.index') }}"
+                                   data-tour="sidebar-audit"
                                    class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('staff.audit-logs.*') ? 'bg-[#E6E3FA] text-[#080C54]' : 'text-[#4B4E6D] hover:bg-[#F3F2FA]' }}">
                                     <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg>
                                     <span>Audit Log</span>
