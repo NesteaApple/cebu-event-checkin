@@ -12,10 +12,12 @@
                 </p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-                <a href="{{ route('staff.events.create') }}"
-                   class="rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-indigo-700 transition">
-                    + New Event
-                </a>
+                @if (auth('staff')->user()->isOrganizer())
+                    <a href="{{ route('staff.events.create') }}"
+                       class="rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-indigo-700 transition">
+                        + New Event
+                    </a>
+                @endif
                 <a href="{{ route('staff.checkin.index') }}"
                    class="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 transition">
                     Open Door Check-in
@@ -82,10 +84,12 @@
                                                class="inline-flex rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">
                                                 Attendees
                                             </a>
-                                            <a href="{{ route('staff.attendees.export', $event) }}"
-                                               class="inline-flex rounded-lg border border-emerald-300 bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100">
-                                                CSV
-                                            </a>
+                                            @if (auth('staff')->user()->isOrganizer())
+                                                <a href="{{ route('staff.attendees.export', $event) }}"
+                                                   class="inline-flex rounded-lg border border-emerald-300 bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100">
+                                                    CSV
+                                                </a>
+                                            @endif
                                         </td>
                                     </tr>
                                 @endforeach

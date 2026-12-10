@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: cebu-event-checkin
+    runtime: docker
+    plan: free
+    envVars:
+      - key: APP_NAME
+        value: "Cebu Event Check-in"
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_TIMEZONE
+        value: Asia/Manila
+      - key: APP_KEY
+        generateValue: false
+        sync: false
+      - key: APP_URL
+        sync: false
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_URL
+        sync: false
+      - key: SESSION_DRIVER
+        value: database
+      - key: CACHE_STORE
+        value: database
+      - key: SEED_ON_BOOT
+        value: "true"
+      - key: MAIL_MAILER
+        value: log

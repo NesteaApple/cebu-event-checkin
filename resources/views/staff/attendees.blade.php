@@ -23,10 +23,12 @@
                         </option>
                     @endforeach
                 </select>
-                <a href="{{ route('staff.attendees.export', $event) }}"
-                   class="rounded-xl border border-emerald-300 bg-emerald-50 px-3.5 py-2 text-sm font-bold text-emerald-800 hover:bg-emerald-100 transition">
-                    Export CSV
-                </a>
+                @if (auth('staff')->user()->isOrganizer())
+                    <a href="{{ route('staff.attendees.export', $event) }}"
+                       class="rounded-xl border border-emerald-300 bg-emerald-50 px-3.5 py-2 text-sm font-bold text-emerald-800 hover:bg-emerald-100 transition">
+                        Export CSV
+                    </a>
+                @endif
                 <a href="{{ route('staff.checkin.index', ['event_id' => $event->id]) }}"
                    class="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-bold text-white hover:bg-indigo-700 transition">
                     Open Check-in
@@ -66,8 +68,8 @@
             </div>
         </div>
 
-        {{-- Waitlist Promotion Banner --}}
-        @if ($nextWaitlisted)
+        {{-- Waitlist Promotion Banner (Organizer Only) --}}
+        @if ($nextWaitlisted && auth('staff')->user()->isOrganizer())
             <div class="rounded-2xl border border-amber-300 bg-amber-50 px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 <div class="text-sm text-amber-950">
                     <p class="font-bold">
@@ -190,7 +192,7 @@
                                                     Undo Check-in
                                                 </button>
                                             </form>
-                                        @elseif ($reg->isConfirmed() || $reg->isWaitlisted())
+                                        @elseif (($reg->isConfirmed() || $reg->isWaitlisted()) && auth('staff')->user()->isOrganizer())
                                             <form method="POST" action="{{ route('staff.registrations.cancel', $reg) }}"
                                                   class="inline"
                                                   onsubmit="return confirm('Cancel registration for {{ addslashes($reg->full_name) }}?');">

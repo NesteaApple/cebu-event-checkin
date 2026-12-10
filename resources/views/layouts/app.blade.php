@@ -34,10 +34,12 @@
                            class="px-3 py-2 rounded-lg transition {{ request()->routeIs('staff.dashboard') ? 'bg-indigo-600 text-white' : 'text-slate-700 hover:bg-slate-100' }}">
                             Dashboard
                         </a>
-                        <a href="{{ route('staff.events.index') }}"
-                           class="px-3 py-2 rounded-lg transition {{ request()->routeIs('staff.events.*') ? 'bg-indigo-600 text-white' : 'text-slate-700 hover:bg-slate-100' }}">
-                            Manage Events
-                        </a>
+                        @if (auth('staff')->user()->isOrganizer())
+                            <a href="{{ route('staff.events.index') }}"
+                               class="px-3 py-2 rounded-lg transition {{ request()->routeIs('staff.events.*') ? 'bg-indigo-600 text-white' : 'text-slate-700 hover:bg-slate-100' }}">
+                                Manage Events
+                            </a>
+                        @endif
                         <a href="{{ route('staff.checkin.index') }}"
                            class="px-3 py-2 rounded-lg transition {{ request()->routeIs('staff.checkin.*') ? 'bg-indigo-600 text-white' : 'text-indigo-700 bg-indigo-50 hover:bg-indigo-100' }}">
                             Check-in
@@ -46,6 +48,16 @@
                            class="px-3 py-2 rounded-lg transition {{ request()->routeIs('staff.attendees.*') ? 'bg-indigo-600 text-white' : 'text-slate-700 hover:bg-slate-100' }}">
                             Attendees
                         </a>
+                        @if (auth('staff')->user()->isOrganizer())
+                            <a href="{{ route('staff.users.index') }}"
+                               class="px-3 py-2 rounded-lg transition {{ request()->routeIs('staff.users.*') ? 'bg-indigo-600 text-white' : 'text-slate-700 hover:bg-slate-100' }}">
+                                Staff
+                            </a>
+                            <a href="{{ route('staff.audit-logs.index') }}"
+                               class="px-3 py-2 rounded-lg transition {{ request()->routeIs('staff.audit-logs.*') ? 'bg-indigo-600 text-white' : 'text-slate-700 hover:bg-slate-100' }}">
+                                Audit Log
+                            </a>
+                        @endif
                         <form method="POST" action="{{ route('staff.logout') }}" class="inline">
                             @csrf
                             <button type="submit"

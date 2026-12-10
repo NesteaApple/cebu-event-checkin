@@ -3,12 +3,15 @@
 namespace App\Http\Controllers\Staff;
 
 use App\Http\Controllers\Controller;
+use App\Mail\WaitlistPromotedMail;
 use App\Models\Event;
 use App\Models\Registration;
 use App\Services\RegistrationLifecycleService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -91,6 +94,15 @@ class AttendeeController extends Controller
     {
         $staff = Auth::guard('staff')->user();
         $promoted = $this->lifecycle->promoteNextWaitlisted($event, $staff);
+
+        try {
+            Mail::to($promoted->email)->send(new WaitlistPromotedMail($promoted));
+        } catch (\Throwable $e) {
+            Log::warning('Failed to send waitlist promotion email', [
+                'registration_id' => $promoted->id,
+                'error' => $e->getMessage(),
+            ]);
+        }
 
         return redirect()
             ->route('staff.attendees.index', $event)

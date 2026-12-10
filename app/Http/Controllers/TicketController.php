@@ -59,6 +59,15 @@ class TicketController extends Controller
         return redirect()->route('tickets.show', $registration);
     }
 
+    public function showSigned(Request $request, Registration $registration): RedirectResponse
+    {
+        $verified = $request->session()->get('verified_tickets', []);
+        $verified[] = $registration->id;
+        $request->session()->put('verified_tickets', array_values(array_unique($verified)));
+
+        return redirect()->route('tickets.show', $registration);
+    }
+
     public function show(Request $request, Registration $registration): View|RedirectResponse
     {
         $verified = $request->session()->get('verified_tickets', []);
