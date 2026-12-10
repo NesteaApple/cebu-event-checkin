@@ -3,19 +3,20 @@
 @section('title', 'Staff Sign In · Cebu Events')
 
 @section('content')
-    <div class="max-w-md mx-auto my-4">
-        <div class="rounded-[28px] bg-[#080C54] shadow-xl shadow-indigo-950/15 overflow-hidden border border-[#1E227A]">
-            <div class="px-7 pt-7 pb-8 text-white">
-                <span class="inline-flex items-center rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold text-[#E6E3FA]">
+    <div class="max-w-md mx-auto my-6">
+        <div class="rounded-[28px] bg-white shadow-xl shadow-indigo-950/10 ring-1 ring-[#E4E2F2] overflow-hidden">
+            <div class="bg-[#080C54] px-7 pt-7 pb-12 text-white"
+                 style="background-image: radial-gradient(circle at 85% 15%, rgba(75, 66, 232, 0.5), transparent 60%);">
+                <span class="inline-flex items-center rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold text-[#E6E3FA]">
                     Staff Portal
                 </span>
-                <h1 class="mt-3 text-2xl font-extrabold tracking-tight">Staff Sign In</h1>
-                <p class="mt-1.5 text-sm text-indigo-200">
+                <h1 class="mt-3 text-2xl font-bold tracking-tight">Staff Sign In</h1>
+                <p class="mt-1.5 text-sm text-indigo-100/90">
                     Sign in to access door QR check-in, attendee lists, and event management.
                 </p>
             </div>
 
-            <div class="bg-white rounded-t-[28px] px-7 py-7" data-tour="staff-login-card">
+            <div class="-mt-6 bg-white rounded-t-[28px] px-7 py-7 relative" data-tour="staff-login-card">
                 <form method="POST" action="{{ route('staff.login.submit') }}" class="space-y-4" novalidate>
                     @csrf
 

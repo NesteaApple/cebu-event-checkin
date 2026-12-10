@@ -3,7 +3,8 @@
 @section('title', $event->title . ' · Cebu Events')
 
 @section('hero')
-    <section class="bg-gradient-to-b from-[#080C54] to-[#121870] text-white pb-14 pt-6 sm:pt-8">
+    <section class="relative overflow-hidden bg-[#080C54] text-white pb-16 pt-6 sm:pt-9"
+             style="background-image: radial-gradient(circle at 82% 10%, rgba(75, 66, 232, 0.45), transparent 52%);">
         <div class="max-w-5xl mx-auto px-4 sm:px-6">
             <a href="{{ route('events.index') }}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-200 hover:text-white transition">
                 ← Back to all events
@@ -67,6 +68,24 @@
             <div class="mt-6 pt-6 border-t border-[#F0EEF9]">
                 <h2 class="text-xs font-bold uppercase tracking-wider text-[#64678A]">About this event</h2>
                 <p class="mt-2.5 text-sm sm:text-base text-[#3A3D5C] leading-relaxed whitespace-pre-line">{{ $event->description }}</p>
+            </div>
+
+            <div class="mt-6 pt-6 border-t border-[#F0EEF9]">
+                <div class="flex items-center justify-between text-xs font-semibold text-[#64678A] mb-2">
+                    <span>Seat Availability</span>
+                    <span class="font-bold text-[#111330]">{{ $activeCount }} / {{ $event->capacity }} reserved</span>
+                </div>
+                @php
+                    $fillPct = $event->capacity > 0 ? min(100, (int) round(($activeCount / $event->capacity) * 100)) : 100;
+                @endphp
+                <div class="h-2 w-full rounded-full bg-[#F0EEF9] overflow-hidden">
+                    <div class="h-full rounded-full {{ $isFull ? 'bg-rose-500' : 'bg-[#4B42E8]' }}" style="width: {{ $fillPct }}%"></div>
+                </div>
+                <div class="mt-4 flex flex-wrap gap-2">
+                    <span class="inline-flex items-center rounded-full bg-[#F3F2FA] px-3 py-1 text-xs font-semibold text-[#4B4E6D]">✓ Instant Mobile QR Pass</span>
+                    <span class="inline-flex items-center rounded-full bg-[#F3F2FA] px-3 py-1 text-xs font-semibold text-[#4B4E6D]">✓ Free Admission</span>
+                    <span class="inline-flex items-center rounded-full bg-[#F3F2FA] px-3 py-1 text-xs font-semibold text-[#4B4E6D]">✓ Self-Service Ticket Lookup</span>
+                </div>
             </div>
         </section>
 

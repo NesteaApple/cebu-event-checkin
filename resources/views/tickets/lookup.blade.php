@@ -3,21 +3,22 @@
 @section('title', 'Find My Ticket · Cebu Events')
 
 @section('content')
-    <div class="max-w-md mx-auto my-4">
-        <div class="rounded-[28px] bg-[#080C54] shadow-xl shadow-indigo-950/15 overflow-hidden border border-[#1E227A]">
+    <div class="max-w-md mx-auto my-6">
+        <div class="rounded-[28px] bg-white shadow-xl shadow-indigo-950/10 ring-1 ring-[#E4E2F2] overflow-hidden">
             {{-- AirPortr Deep Navy Curved Header --}}
-            <div class="px-7 pt-7 pb-8 text-white">
-                <span class="inline-flex items-center rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold text-[#E6E3FA]">
+            <div class="bg-[#080C54] px-7 pt-7 pb-12 text-white"
+                 style="background-image: radial-gradient(circle at 85% 15%, rgba(75, 66, 232, 0.5), transparent 60%);">
+                <span class="inline-flex items-center rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold text-[#E6E3FA]">
                     Ticket Recovery
                 </span>
-                <h1 class="mt-3 text-2xl font-extrabold tracking-tight">Find My Ticket</h1>
-                <p class="mt-1.5 text-sm text-indigo-200 leading-relaxed">
+                <h1 class="mt-3 text-2xl font-bold tracking-tight">Find My Ticket</h1>
+                <p class="mt-1.5 text-sm text-indigo-100/90 leading-relaxed">
                     Enter your ticket code along with the email address or mobile number you registered with.
                 </p>
             </div>
 
             {{-- Elevated Pure-White Rounded Sheet --}}
-            <div class="bg-white rounded-t-[28px] px-7 py-7" data-tour="lookup-card">
+            <div class="-mt-6 bg-white rounded-t-[28px] px-7 py-7 relative" data-tour="lookup-card">
                 @if ($errors->has('lookup'))
                     <div class="mb-4 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-900" role="alert">
                         {{ $errors->first('lookup') }}

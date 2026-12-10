@@ -4,9 +4,10 @@
 
 @section('content')
     <div class="max-w-md mx-auto">
-        <div class="rounded-[28px] bg-[#080C54] shadow-xl shadow-indigo-950/15 overflow-hidden border border-[#1E227A]">
+        <div class="rounded-[28px] bg-white shadow-xl shadow-indigo-950/10 ring-1 ring-[#E4E2F2] overflow-hidden">
             {{-- Midnight Navy Boarding-Pass Header --}}
-            <div class="px-6 pt-6 pb-7 text-white">
+            <div class="bg-[#080C54] px-6 pt-6 pb-11 text-white"
+                 style="background-image: radial-gradient(circle at 85% 15%, rgba(75, 66, 232, 0.5), transparent 60%);">
                 <div class="flex items-center justify-between gap-2">
                     <span class="text-[11px] font-bold uppercase tracking-widest text-indigo-300">
                         Digital Event Pass
@@ -40,7 +41,7 @@
             </div>
 
             {{-- Pure-White Elevated Pass Body --}}
-            <div class="bg-white rounded-t-[28px]">
+            <div class="-mt-5 bg-white rounded-t-[28px] relative">
                 {{-- QR Section with AirPortr Viewfinder Brackets & Stub Notches --}}
                 <div class="relative px-6 py-7 flex flex-col items-center text-center border-b-2 border-dashed border-[#E4E2F2]">
                     <span aria-hidden="true" class="absolute -left-3.5 -bottom-3.5 h-7 w-7 rounded-full bg-[#F3F2FA] border border-[#E4E2F2]"></span>

@@ -5,9 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Cebu Event Check-in')</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-[#F3F2FA] text-[#111330] antialiased flex flex-col selection:bg-[#E6E3FA] selection:text-[#080C54]">
+<body class="min-h-screen bg-[#F3F2FA] text-[#111330] antialiased flex flex-col overflow-x-hidden selection:bg-[#E6E3FA] selection:text-[#080C54]">
     {{-- Deep Midnight Navy Top Bar (AirPortr-inspired) --}}
     <header class="bg-[#080C54] text-white sticky top-0 z-30 border-b border-white/10">
         <div class="max-w-5xl mx-auto px-4 sm:px-6">
@@ -46,14 +49,15 @@
                     @else
                         <a href="{{ route('staff.login') }}"
                            data-tour="nav-staff"
-                           class="ml-1 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-white hover:bg-white/20 transition">
+                           class="ml-1 px-4 py-2 rounded-full transition {{ request()->routeIs('staff.login') ? 'bg-white text-[#080C54]' : 'bg-white/10 border border-white/20 text-white hover:bg-white/20' }}">
                             Staff Sign In
                         </a>
                     @endauth
 
                     <button type="button" data-start-tour
-                            class="ml-1 px-3.5 py-2 rounded-full text-xs font-semibold text-indigo-200 hover:text-white hover:bg-white/10 transition cursor-pointer">
-                        Take a tour
+                            class="ml-1 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-white/15 bg-white/5 text-xs font-semibold text-indigo-100 hover:text-white hover:bg-white/15 transition cursor-pointer">
+                        <span class="inline-flex h-4 w-4 items-center justify-center rounded-full bg-white/20 text-[10px] font-bold">?</span>
+                        <span>Tour</span>
                     </button>
                 </nav>
 

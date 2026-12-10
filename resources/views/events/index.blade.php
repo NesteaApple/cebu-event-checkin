@@ -3,47 +3,48 @@
 @section('title', 'Upcoming Events · Cebu Events')
 
 @section('hero')
-    <section class="bg-gradient-to-b from-[#080C54] to-[#121870] text-white pb-14 pt-8 sm:pt-10">
+    <section class="relative overflow-hidden bg-[#080C54] text-white pb-16 pt-8 sm:pt-11"
+             style="background-image: radial-gradient(circle at 82% 10%, rgba(75, 66, 232, 0.45), transparent 52%), radial-gradient(circle at 12% 90%, rgba(56, 189, 248, 0.16), transparent 45%);">
         <div class="max-w-5xl mx-auto px-4 sm:px-6">
             <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
                 <div class="max-w-xl">
                     <div class="flex flex-wrap items-center gap-2">
-                        <span class="inline-flex items-center rounded-full bg-[#E6E3FA]/15 border border-white/15 px-3 py-1 text-xs font-semibold text-[#E6E3FA]">
+                        <span class="inline-flex items-center rounded-full bg-white/10 border border-white/15 px-3 py-1 text-xs font-semibold text-[#E6E3FA]">
                             Cebu Time · UTC+8
                         </span>
-                        <span class="inline-flex items-center rounded-full bg-[#E6E3FA]/15 border border-white/15 px-3 py-1 text-xs font-semibold text-[#E6E3FA]">
+                        <span class="inline-flex items-center rounded-full bg-white/10 border border-white/15 px-3 py-1 text-xs font-semibold text-[#E6E3FA]">
                             Free Admission
                         </span>
                     </div>
-                    <h1 class="mt-4 text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                    <h1 class="mt-4 text-3xl sm:text-4xl font-bold tracking-tight leading-tight">
                         Upcoming Events in Cebu
                     </h1>
-                    <p class="mt-2.5 text-sm sm:text-base text-indigo-200 leading-relaxed">
+                    <p class="mt-2.5 text-sm sm:text-base text-indigo-100/90 leading-relaxed">
                         Reserve your seat in seconds, receive an instant QR event pass, and breeze through check-in at the door.
                     </p>
                 </div>
 
-                {{-- AirPortr-inspired 3-Step Visual Journey Pill Card --}}
-                <div class="rounded-3xl bg-white/10 backdrop-blur border border-white/15 px-5 py-4 flex items-center justify-between gap-4 sm:gap-6 shrink-0">
-                    <div class="flex flex-col items-center text-center gap-1">
-                        <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#080C54]">
+                {{-- AirPortr-inspired 3-Step Visual Journey Pill Card (Mobile-Safe) --}}
+                <div class="w-full lg:w-auto rounded-3xl bg-white/10 backdrop-blur border border-white/15 px-4 sm:px-5 py-3.5 flex items-center justify-between gap-2 sm:gap-5">
+                    <div class="flex flex-col items-center text-center gap-1 min-w-0">
+                        <span class="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-white text-[#080C54]">
                             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
                         </span>
-                        <span class="text-[11px] font-semibold text-indigo-100">Pick Event</span>
+                        <span class="text-[11px] font-semibold text-indigo-100 whitespace-nowrap">Pick Event</span>
                     </div>
-                    <span class="h-px w-6 sm:w-8 bg-white/30"></span>
-                    <div class="flex flex-col items-center text-center gap-1">
-                        <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#4B42E8] text-white">
+                    <span class="h-px flex-1 lg:w-7 bg-white/25"></span>
+                    <div class="flex flex-col items-center text-center gap-1 min-w-0">
+                        <span class="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-[#4B42E8] text-white shadow-sm">
                             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/></svg>
                         </span>
-                        <span class="text-[11px] font-semibold text-indigo-100">Get QR Pass</span>
+                        <span class="text-[11px] font-semibold text-indigo-100 whitespace-nowrap">Get QR Pass</span>
                     </div>
-                    <span class="h-px w-6 sm:w-8 bg-white/30"></span>
-                    <div class="flex flex-col items-center text-center gap-1">
-                        <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-200">
+                    <span class="h-px flex-1 lg:w-7 bg-white/25"></span>
+                    <div class="flex flex-col items-center text-center gap-1 min-w-0">
+                        <span class="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-200">
                             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>
                         </span>
-                        <span class="text-[11px] font-semibold text-indigo-100">Door Scan</span>
+                        <span class="text-[11px] font-semibold text-indigo-100 whitespace-nowrap">Door Scan</span>
                     </div>
                 </div>
             </div>

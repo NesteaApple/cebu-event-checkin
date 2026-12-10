@@ -5,9 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Staff Console · Cebu Events')</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-[#F3F2FA] text-[#111330] antialiased flex flex-col md:flex-row selection:bg-[#E6E3FA] selection:text-[#080C54]">
+<body class="min-h-screen bg-[#F3F2FA] text-[#111330] antialiased flex flex-col md:flex-row overflow-x-hidden selection:bg-[#E6E3FA] selection:text-[#080C54]">
     {{-- Brevo-style Fixed Left Sidebar (Desktop) + Clean Top Bar (Mobile) --}}
     <aside class="bg-white border-b md:border-b-0 md:border-r border-[#E4E2F2] md:w-64 md:min-h-screen md:sticky md:top-0 md:h-screen flex flex-col justify-between shrink-0 z-30">
         <div>
