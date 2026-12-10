@@ -44,7 +44,20 @@
                             </span>
                             <input id="password" name="password" type="password" required autocomplete="current-password"
                                    placeholder="Enter your password"
-                                   class="block w-full rounded-full border pl-11 pr-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4B42E8] {{ $errors->has('password') ? 'border-rose-400 bg-rose-50/40' : 'border-[#E4E2F2] bg-white' }}">
+                                   class="block w-full rounded-full border pl-11 pr-12 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4B42E8] {{ $errors->has('password') ? 'border-rose-400 bg-rose-50/40' : 'border-[#E4E2F2] bg-white' }}">
+                            <button type="button" data-password-toggle="password" aria-label="Show password" aria-pressed="false"
+                                    class="absolute inset-y-0 right-2 flex items-center justify-center rounded-full px-2.5 text-[#64678A] hover:text-[#4B42E8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4B42E8] transition cursor-pointer">
+                                <svg data-eye-open class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                                <svg data-eye-closed class="hidden h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
+                                    <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/>
+                                    <path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/>
+                                    <line x1="2" y1="2" x2="22" y2="22"/>
+                                </svg>
+                            </button>
                         </div>
                         @error('password')
                             <p class="mt-1.5 pl-3 text-xs font-medium text-rose-600">{{ $message }}</p>
