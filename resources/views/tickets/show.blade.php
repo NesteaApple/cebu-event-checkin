@@ -48,8 +48,8 @@
                     <span aria-hidden="true" class="absolute -right-3.5 -bottom-3.5 h-7 w-7 rounded-full bg-[#F3F2FA] border border-[#E4E2F2]"></span>
 
                     @if ($qrSvg)
-                        <div id="ticket-qr-code" class="qr-brackets p-3 bg-white rounded-2xl" data-tour="ticket-qr">
-                            <div class="qr-brackets-inner">
+                        <div id="ticket-qr-code" class="qr-brackets p-3 bg-white rounded-2xl max-w-[240px] w-full flex justify-center" data-tour="ticket-qr">
+                            <div class="qr-brackets-inner [&>svg]:max-w-full [&>svg]:h-auto">
                                 {!! $qrSvg !!}
                             </div>
                         </div>

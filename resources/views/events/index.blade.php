@@ -24,8 +24,8 @@
                     </p>
                 </div>
 
-                {{-- AirPortr-inspired 3-Step Visual Journey Pill Card (Mobile-Safe) --}}
-                <div class="w-full lg:w-auto rounded-3xl bg-white/10 backdrop-blur border border-white/15 px-4 sm:px-5 py-3.5 flex items-center justify-between gap-2 sm:gap-5">
+                {{-- AirPortr-inspired 3-Step Visual Journey Pill Card (Balanced on Mobile & Tablet) --}}
+                <div class="w-full max-w-md lg:w-auto rounded-3xl bg-white/10 backdrop-blur border border-white/15 px-4 sm:px-5 py-3.5 flex items-center justify-between gap-2 sm:gap-5">
                     <div class="flex flex-col items-center text-center gap-1 min-w-0">
                         <span class="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-white text-[#080C54]">
                             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
@@ -59,7 +59,7 @@
                 <p class="text-[#64678A] font-medium">No upcoming events right now. Please check back soon!</p>
             </div>
         @else
-            <div class="stagger-grid grid gap-5 sm:grid-cols-2" data-tour="events-grid">
+            <div class="stagger-grid grid gap-5 md:grid-cols-2" data-tour="events-grid">
                 @foreach ($upcomingEvents as $event)
                     @php
                         $spotsLeft = max(0, $event->capacity - $event->active_count);

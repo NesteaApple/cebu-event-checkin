@@ -34,7 +34,25 @@ select {
     padding-right: 2.75rem !important;
 }
 
-/* Smooth chunk-by-chunk page animations (no overflow/scrollbar flicker) */
+/* Smooth mobile & tablet accordion drawer (no abrupt display:none snap) */
+.mobile-drawer {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    pointer-events: none;
+    transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 200ms ease;
+}
+.mobile-drawer > .mobile-drawer-inner {
+    overflow: hidden;
+}
+.mobile-drawer.is-open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Smooth page, card, and tactile button motion */
 @keyframes chunkEnter {
     from {
         opacity: 0;

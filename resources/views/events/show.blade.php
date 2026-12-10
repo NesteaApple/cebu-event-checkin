@@ -39,8 +39,8 @@
 
 @section('content')
     <div class="-mt-10 relative z-10 grid gap-6 lg:grid-cols-5">
-        {{-- Event Details Elevated White Sheet --}}
-        <section class="lg:col-span-3 rounded-3xl border border-[#E4E2F2] bg-white p-6 sm:p-8 shadow-sm h-fit">
+        {{-- Event Details Elevated White Sheet (2nd on mobile so phone users can register immediately!) --}}
+        <section class="order-2 lg:order-1 lg:col-span-3 rounded-3xl border border-[#E4E2F2] bg-white p-5 sm:p-8 shadow-sm h-fit">
             <h2 class="text-xs font-bold uppercase tracking-wider text-[#64678A]">Schedule &amp; Venue</h2>
 
             <dl class="mt-4 space-y-3">
@@ -89,8 +89,8 @@
             </div>
         </section>
 
-        {{-- AirPortr-style Pill Form Registration Sheet --}}
-        <section class="lg:col-span-2 rounded-3xl border border-[#E4E2F2] bg-white p-6 sm:p-7 shadow-md shadow-indigo-950/5 h-fit" data-tour="registration-card">
+        {{-- AirPortr-style Pill Form Registration Sheet (1st on mobile/tablet for zero-scroll signup!) --}}
+        <section class="order-1 lg:order-2 lg:col-span-2 rounded-3xl border border-[#E4E2F2] bg-white p-5 sm:p-7 shadow-md shadow-indigo-950/5 h-fit" data-tour="registration-card">
             <h2 class="text-xl font-extrabold text-[#111330] tracking-tight">Reserve your pass</h2>
 
             @if ($hasEnded)

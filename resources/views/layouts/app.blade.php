@@ -24,11 +24,11 @@
                             <path d="M14 14h3v3h-3zM20 14v.01M20 20h.01M14 20h3"/>
                         </svg>
                     </span>
-                    <span class="text-base sm:text-lg font-extrabold tracking-tight">Cebu Events</span>
+                    <span class="text-base sm:text-lg font-bold tracking-tight">Cebu Events</span>
                 </a>
 
-                {{-- Desktop Public Nav (Balanced Segmented Group + Uniform Utility Pills) --}}
-                <nav class="hidden sm:flex items-center gap-2.5 text-sm font-semibold">
+                {{-- Desktop & Landscape Tablet Nav (md: 768px+) --}}
+                <nav class="hidden md:flex items-center gap-2.5 text-sm font-semibold">
                     <div class="inline-flex items-center rounded-full bg-white/10 p-1 border border-white/10">
                         <a href="{{ route('events.index') }}"
                            data-tour="nav-events"
@@ -67,41 +67,57 @@
                     </button>
                 </nav>
 
-                {{-- Mobile Menu Toggle --}}
-                <button type="button" id="mobile-nav-toggle" aria-label="Toggle menu" aria-expanded="false"
-                        class="sm:hidden inline-flex items-center justify-center rounded-full bg-white/10 border border-white/15 p-2 text-white hover:bg-white/20 cursor-pointer">
-                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                {{-- Animated Mobile / Small-Tablet Toggle (< 768px) --}}
+                <button type="button" id="mobile-nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false"
+                        class="md:hidden btn-lift inline-flex items-center justify-center h-10 w-10 rounded-full bg-white/10 border border-white/15 text-white hover:bg-white/20 cursor-pointer">
+                    <svg id="mobile-icon-open" class="h-5 w-5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                         <path d="M4 7h16M4 12h16M4 17h16"/>
+                    </svg>
+                    <svg id="mobile-icon-close" class="h-5 w-5 hidden transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                        <path d="M18 6 6 18M6 6l12 12"/>
                     </svg>
                 </button>
             </div>
 
-            {{-- Mobile Nav Drawer --}}
-            <nav id="mobile-nav-menu" class="hidden sm:hidden pb-4 pt-2 border-t border-white/10 space-y-1.5 text-sm font-semibold">
-                <a href="{{ route('events.index') }}"
-                   class="block px-4 py-2.5 rounded-full {{ request()->routeIs('events.*') ? 'bg-white text-[#080C54]' : 'text-indigo-100 hover:bg-white/10' }}">
-                    Events
-                </a>
-                <a href="{{ route('tickets.lookup.form') }}"
-                   class="block px-4 py-2.5 rounded-full {{ request()->routeIs('tickets.*') ? 'bg-white text-[#080C54]' : 'text-indigo-100 hover:bg-white/10' }}">
-                    Find My Ticket
-                </a>
-                @auth('staff')
-                    <a href="{{ route('staff.dashboard') }}"
-                       class="block px-4 py-2.5 rounded-full bg-[#4B42E8] text-white">
-                        Staff Console →
-                    </a>
-                @else
-                    <a href="{{ route('staff.login') }}"
-                       class="block px-4 py-2.5 rounded-full bg-white/10 text-white">
-                        Staff Sign In
-                    </a>
-                @endauth
-                <button type="button" data-start-tour
-                        class="w-full text-left px-4 py-2.5 rounded-full text-indigo-200 hover:bg-white/10 cursor-pointer">
-                    Take a tour
-                </button>
-            </nav>
+            {{-- Smooth Animated Mobile / Small-Tablet Drawer --}}
+            <div id="mobile-nav-drawer" class="mobile-drawer md:hidden">
+                <nav class="mobile-drawer-inner">
+                    <div class="pb-4 pt-2 border-t border-white/10 space-y-1.5 text-sm font-semibold">
+                        <a href="{{ route('events.index') }}"
+                           class="flex items-center gap-2.5 px-4 py-2.5 rounded-full transition {{ request()->routeIs('events.*') ? 'bg-white text-[#080C54]' : 'text-indigo-100 hover:bg-white/10' }}">
+                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                            <span>Events</span>
+                        </a>
+                        <a href="{{ route('tickets.lookup.form') }}"
+                           class="flex items-center gap-2.5 px-4 py-2.5 rounded-full transition {{ request()->routeIs('tickets.*') ? 'bg-white text-[#080C54]' : 'text-indigo-100 hover:bg-white/10' }}">
+                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/></svg>
+                            <span>Find My Ticket</span>
+                        </a>
+
+                        <div class="my-2 border-t border-white/10"></div>
+
+                        @auth('staff')
+                            <a href="{{ route('staff.dashboard') }}"
+                               class="flex items-center justify-between px-4 py-2.5 rounded-full bg-[#4B42E8] text-white">
+                                <span>Staff Console</span>
+                                <span>→</span>
+                            </a>
+                        @else
+                            <a href="{{ route('staff.login') }}"
+                               class="flex items-center gap-2.5 px-4 py-2.5 rounded-full transition {{ request()->routeIs('staff.login') ? 'bg-white text-[#080C54]' : 'bg-white/10 text-white hover:bg-white/20' }}">
+                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                <span>Staff Sign In</span>
+                            </a>
+                        @endauth
+
+                        <button type="button" data-start-tour
+                                class="w-full flex items-center gap-2.5 px-4 py-2.5 rounded-full text-indigo-200 hover:bg-white/10 cursor-pointer">
+                            <span class="inline-flex h-4 w-4 items-center justify-center rounded-full border border-indigo-300/60 text-[10px] font-bold">?</span>
+                            <span>Take a tour</span>
+                        </button>
+                    </div>
+                </nav>
+            </div>
         </div>
     </header>
 
@@ -110,14 +126,14 @@
 
     <main class="page-enter flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
         @if (session('success'))
-            <div class="mb-6 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3.5 text-sm text-emerald-950 flex items-start gap-2.5 shadow-2xs" role="status">
+            <div class="pop-in mb-6 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3.5 text-sm text-emerald-950 flex items-start gap-2.5 shadow-2xs" role="status">
                 <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white text-xs font-bold">✓</span>
                 <span class="font-medium">{{ session('success') }}</span>
             </div>
         @endif
 
         @if ($errors->hasAny(['registration', 'waitlist']))
-            <div class="mb-6 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3.5 text-sm text-rose-950 flex items-start gap-2.5 shadow-2xs" role="alert">
+            <div class="pop-in mb-6 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3.5 text-sm text-rose-950 flex items-start gap-2.5 shadow-2xs" role="alert">
                 <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-rose-600 text-white text-xs font-bold">✕</span>
                 <span class="font-medium">{{ $errors->first('registration') ?: $errors->first('waitlist') }}</span>
             </div>
@@ -127,7 +143,7 @@
     </main>
 
     <footer class="mt-auto border-t border-[#E4E2F2] bg-white/80">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 text-xs text-[#64678A] flex flex-col sm:flex-row items-center justify-between gap-2">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 text-xs text-[#64678A] flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
             <span>All times in Cebu local time (Asia/Manila, UTC+8)</span>
             <span>Free community events · Instant QR Door Check-in</span>
         </div>
@@ -135,11 +151,17 @@
 
     <script>
         const navToggle = document.getElementById('mobile-nav-toggle');
-        const navMenu = document.getElementById('mobile-nav-menu');
-        if (navToggle && navMenu) {
+        const navDrawer = document.getElementById('mobile-nav-drawer');
+        const iconOpen = document.getElementById('mobile-icon-open');
+        const iconClose = document.getElementById('mobile-icon-close');
+        if (navToggle && navDrawer) {
             navToggle.addEventListener('click', () => {
-                const isHidden = navMenu.classList.toggle('hidden');
-                navToggle.setAttribute('aria-expanded', String(!isHidden));
+                const isOpen = navDrawer.classList.toggle('is-open');
+                navToggle.setAttribute('aria-expanded', String(isOpen));
+                if (iconOpen && iconClose) {
+                    iconOpen.classList.toggle('hidden', isOpen);
+                    iconClose.classList.toggle('hidden', !isOpen);
+                }
             });
         }
     </script>
