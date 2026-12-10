@@ -1,67 +1,68 @@
-@extends('layouts.app')
+@extends('layouts.staff')
 
-@section('title', 'Manage Events · Staff')
+@section('title', 'Manage Events · Cebu Events Staff')
 
 @section('content')
     <div class="space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
             <div>
-                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">Manage Events</h1>
-                <p class="mt-1 text-sm text-slate-600">
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#111330]">Manage Events</h1>
+                <p class="mt-1 text-sm text-[#64678A]">
                     Create, edit, publish, or close events. Only <strong>Published</strong> events appear to attendees.
                 </p>
             </div>
             <a href="{{ route('staff.events.create') }}"
-               class="inline-flex items-center justify-center rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-indigo-700 transition">
+               data-tour="create-event-btn"
+               class="inline-flex items-center justify-center rounded-full bg-[#4B42E8] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#3D34D6] shadow-xs transition">
                 + Create Event
             </a>
         </div>
 
-        <div class="rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden">
+        <div class="rounded-3xl border border-[#E4E2F2] bg-white shadow-sm overflow-hidden">
             @if ($events->isEmpty())
-                <div class="p-8 text-center text-sm text-slate-500">No events created yet.</div>
+                <div class="p-10 text-center text-sm text-[#64678A]">No events created yet.</div>
             @else
                 <div class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-slate-200 text-sm">
-                        <thead class="bg-slate-50 text-left text-xs font-bold uppercase tracking-wider text-slate-500">
+                    <table class="min-w-full divide-y divide-[#F0EEF9] text-sm">
+                        <thead class="bg-[#FAF9FE] text-left text-[11px] font-bold uppercase tracking-wider text-[#64678A]">
                             <tr>
-                                <th class="px-4 py-3">Event</th>
-                                <th class="px-4 py-3">Schedule (Cebu)</th>
-                                <th class="px-4 py-3">Capacity</th>
-                                <th class="px-4 py-3">Status</th>
-                                <th class="px-4 py-3 text-right">Actions</th>
+                                <th class="px-5 py-3.5">Event</th>
+                                <th class="px-4 py-3.5">Schedule (Cebu)</th>
+                                <th class="px-4 py-3.5">Capacity</th>
+                                <th class="px-4 py-3.5">Status</th>
+                                <th class="px-5 py-3.5 text-right">Actions</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-100">
+                        <tbody class="divide-y divide-[#F0EEF9]">
                             @foreach ($events as $event)
-                                <tr class="hover:bg-slate-50/70">
-                                    <td class="px-4 py-3.5">
-                                        <div class="font-bold text-slate-900">{{ $event->title }}</div>
-                                        <div class="text-xs text-slate-500">{{ $event->venue }}</div>
+                                <tr class="hover:bg-[#FAF9FE] transition">
+                                    <td class="px-5 py-4">
+                                        <div class="font-bold text-[#111330]">{{ $event->title }}</div>
+                                        <div class="text-xs text-[#64678A]">{{ $event->venue }}</div>
                                     </td>
-                                    <td class="px-4 py-3.5 text-xs text-slate-700 whitespace-nowrap">
-                                        <div class="font-semibold">{{ $event->formattedDate() }}</div>
-                                        <div class="text-slate-500">{{ $event->formattedTimeRange() }}</div>
+                                    <td class="px-4 py-4 text-xs text-[#4B4E6D] whitespace-nowrap">
+                                        <div class="font-bold text-[#111330]">{{ $event->formattedDate() }}</div>
+                                        <div class="text-[#64678A]">{{ $event->formattedTimeRange() }}</div>
                                     </td>
-                                    <td class="px-4 py-3.5 whitespace-nowrap">
-                                        <span class="font-bold text-slate-900">{{ $event->active_count }} / {{ $event->capacity }}</span>
+                                    <td class="px-4 py-4 whitespace-nowrap">
+                                        <span class="font-extrabold text-[#111330]">{{ $event->active_count }} / {{ $event->capacity }}</span>
                                         @if ($event->waitlisted_count > 0)
-                                            <div class="text-xs text-amber-700 font-medium">+{{ $event->waitlisted_count }} waitlisted</div>
+                                            <div class="text-xs text-amber-700 font-semibold">+{{ $event->waitlisted_count }} waitlisted</div>
                                         @endif
                                     </td>
-                                    <td class="px-4 py-3.5 whitespace-nowrap">
-                                        <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold {{ match($event->status) {
-                                            'published' => 'bg-emerald-100 text-emerald-800',
-                                            'draft' => 'bg-slate-200 text-slate-700',
-                                            default => 'bg-rose-100 text-rose-800',
+                                    <td class="px-4 py-4 whitespace-nowrap">
+                                        <span class="inline-flex items-center rounded-full px-3 py-0.5 text-xs font-bold {{ match($event->status) {
+                                            'published' => 'bg-emerald-50 text-emerald-800 border border-emerald-200/70',
+                                            'draft' => 'bg-slate-100 text-slate-700',
+                                            default => 'bg-rose-50 text-rose-800',
                                         } }}">
                                             {{ ucfirst($event->status) }}
                                         </span>
                                     </td>
-                                    <td class="px-4 py-3.5 text-right whitespace-nowrap">
+                                    <td class="px-5 py-4 text-right whitespace-nowrap">
                                         <div class="inline-flex flex-wrap items-center justify-end gap-1.5">
                                             <a href="{{ route('staff.events.edit', $event) }}"
-                                               class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+                                               class="rounded-full border border-[#E4E2F2] bg-white px-3.5 py-1.5 text-xs font-bold text-[#111330] hover:bg-[#F3F2FA]">
                                                 Edit
                                             </a>
 
@@ -71,7 +72,7 @@
                                                     @method('PATCH')
                                                     <input type="hidden" name="status" value="published">
                                                     <button type="submit"
-                                                            class="rounded-lg bg-emerald-600 px-2.5 py-1.5 text-xs font-bold text-white hover:bg-emerald-700 cursor-pointer">
+                                                            class="rounded-full bg-emerald-600 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-emerald-700 cursor-pointer">
                                                         Publish
                                                     </button>
                                                 </form>
@@ -81,7 +82,7 @@
                                                     @method('PATCH')
                                                     <input type="hidden" name="status" value="closed">
                                                     <button type="submit"
-                                                            class="rounded-lg border border-rose-300 bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100 cursor-pointer">
+                                                            class="rounded-full border border-rose-200 bg-rose-50 px-3.5 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-100 cursor-pointer">
                                                         Close
                                                     </button>
                                                 </form>
@@ -91,14 +92,14 @@
                                                     @method('PATCH')
                                                     <input type="hidden" name="status" value="published">
                                                     <button type="submit"
-                                                            class="rounded-lg border border-emerald-300 bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100 cursor-pointer">
+                                                            class="rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-xs font-bold text-emerald-800 hover:bg-emerald-100 cursor-pointer">
                                                         Reopen
                                                     </button>
                                                 </form>
                                             @endif
 
                                             <a href="{{ route('staff.attendees.index', $event) }}"
-                                               class="rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-100">
+                                               class="rounded-full bg-[#E6E3FA] px-3.5 py-1.5 text-xs font-bold text-[#080C54] hover:bg-[#D7D3F5]">
                                                 Attendees
                                             </a>
                                         </div>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>@yield('title', 'Staff Console · Cebu Events')</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="min-h-screen bg-[#F3F2FA] text-[#111330] antialiased flex flex-col md:flex-row selection:bg-[#E6E3FA] selection:text-[#080C54]">
+    {{-- Brevo-style Fixed Left Sidebar (Desktop) + Clean Top Bar (Mobile) --}}
+    <aside class="bg-white border-b md:border-b-0 md:border-r border-[#E4E2F2] md:w-64 md:min-h-screen md:sticky md:top-0 md:h-screen flex flex-col justify-between shrink-0 z-30">
+        <div>
+            {{-- Brand + Mobile Toggle --}}
+            <div class="px-5 h-16 flex items-center justify-between border-b border-[#F0EEF9]">
+                <a href="{{ route('staff.dashboard') }}" class="flex items-center gap-2.5 tracking-tight">
+                    <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#080C54] text-white shadow-xs">
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                            <path d="M14 14h3v3h-3zM20 20h.01"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <div class="text-sm font-extrabold text-[#111330] leading-tight">Cebu Events</div>
+                        <div class="text-[11px] font-semibold text-[#64678A]">Staff Console</div>
+                    </div>
+                </a>
+
+                <button type="button" id="staff-mobile-toggle" aria-label="Toggle staff menu"
+                        class="md:hidden inline-flex items-center justify-center rounded-full border border-[#E4E2F2] p-2 text-[#111330] hover:bg-[#F3F2FA] cursor-pointer">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M4 7h16M4 12h16M4 17h16"/>
+                    </svg>
+                </button>
+            </div>
+
+            {{-- Navigation Links --}}
+            <nav id="staff-sidebar-nav" class="hidden md:block p-3 space-y-1 text-sm font-semibold">
+                <a href="{{ route('staff.dashboard') }}"
+                   data-tour="sidebar-dashboard"
+                   class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('staff.dashboard') ? 'bg-[#E6E3FA] text-[#080C54]' : 'text-[#4B4E6D] hover:bg-[#F3F2FA] hover:text-[#111330]' }}">
+                    <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="{{ route('staff.checkin.index') }}"
+                   data-tour="sidebar-checkin"
+                   class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('staff.checkin.*') ? 'bg-[#080C54] text-white shadow-xs' : 'text-[#4B4E6D] hover:bg-[#F3F2FA] hover:text-[#111330]' }}">
+                    <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M9 12l2 2 4-4"/></svg>
+                    <span>Door Check-in</span>
+                </a>
+
+                <a href="{{ route('staff.attendees.default') }}"
+                   data-tour="sidebar-attendees"
+                   class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('staff.attendees.*') ? 'bg-[#E6E3FA] text-[#080C54]' : 'text-[#4B4E6D] hover:bg-[#F3F2FA] hover:text-[#111330]' }}">
+                    <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <span>Attendees</span>
+                </a>
+
+                @if (auth('staff')->user()->isOrganizer())
+                    <div class="pt-3 pb-1 px-3.5 text-[11px] font-bold uppercase tracking-wider text-[#8C8FAE]">Organizer</div>
+
+                    <a href="{{ route('staff.events.index') }}"
+                       data-tour="sidebar-events"
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('staff.events.*') ? 'bg-[#E6E3FA] text-[#080C54]' : 'text-[#4B4E6D] hover:bg-[#F3F2FA] hover:text-[#111330]' }}">
+                        <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                        <span>Manage Events</span>
+                    </a>
+
+                    <a href="{{ route('staff.users.index') }}"
+                       data-tour="sidebar-staff"
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('staff.users.*') ? 'bg-[#E6E3FA] text-[#080C54]' : 'text-[#4B4E6D] hover:bg-[#F3F2FA] hover:text-[#111330]' }}">
+                        <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        <span>Staff Accounts</span>
+                    </a>
+
+                    <a href="{{ route('staff.audit-logs.index') }}"
+                       data-tour="sidebar-audit"
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('staff.audit-logs.*') ? 'bg-[#E6E3FA] text-[#080C54]' : 'text-[#4B4E6D] hover:bg-[#F3F2FA] hover:text-[#111330]' }}">
+                        <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+                        <span>Audit Log</span>
+                    </a>
+                @endif
+
+                <div class="pt-3 mt-3 border-t border-[#F0EEF9] space-y-1">
+                    <a href="{{ route('events.index') }}"
+                       class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-xs font-semibold text-[#64678A] hover:bg-[#F3F2FA] hover:text-[#111330]">
+                        <span>↗ Public Events Page</span>
+                    </a>
+                    <button type="button" data-start-tour
+                            class="w-full text-left flex items-center gap-3 px-3.5 py-2 rounded-xl text-xs font-semibold text-[#4B42E8] hover:bg-[#F3F2FA] cursor-pointer">
+                        <span>? Take a Product Tour</span>
+                    </button>
+                </div>
+
+                {{-- Mobile Sign Out --}}
+                <div class="md:hidden pt-2 border-t border-[#F0EEF9]">
+                    <form method="POST" action="{{ route('staff.logout') }}">
+                        @csrf
+                        <button type="submit" class="w-full text-left px-3.5 py-2.5 rounded-xl text-rose-700 hover:bg-rose-50 font-semibold cursor-pointer">
+                            Sign Out ({{ auth('staff')->user()->name }})
+                        </button>
+                    </form>
+                </div>
+            </nav>
+        </div>
+
+        {{-- Bottom Profile Card (Desktop) --}}
+        <div class="hidden md:block p-4 border-t border-[#F0EEF9] bg-[#FAF9FE]">
+            <div class="flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                    <div class="text-xs font-bold text-[#111330] truncate">{{ auth('staff')->user()->name }}</div>
+                    <span class="mt-0.5 inline-flex rounded-full bg-[#E6E3FA] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#1E1B5E]">
+                        {{ str_replace('_', ' ', auth('staff')->user()->role) }}
+                    </span>
+                </div>
+                <form method="POST" action="{{ route('staff.logout') }}">
+                    @csrf
+                    <button type="submit" title="Sign Out"
+                            class="rounded-full border border-[#E4E2F2] bg-white px-3 py-1.5 text-xs font-semibold text-[#64678A] hover:text-rose-700 hover:border-rose-200 hover:bg-rose-50 transition cursor-pointer">
+                        Sign out
+                    </button>
+                </form>
+            </div>
+        </div>
+    </aside>
+
+    {{-- Main Staff Workspace --}}
+    <div class="flex-1 min-w-0 flex flex-col">
+        <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-8 py-6 sm:py-8">
+            @if (session('success'))
+                <div class="mb-6 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3.5 text-sm text-emerald-950 flex items-start gap-2.5 shadow-2xs" role="status">
+                    <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white text-xs font-bold">✓</span>
+                    <span class="font-medium">{{ session('success') }}</span>
+                </div>
+            @endif
+
+            @if ($errors->hasAny(['registration', 'waitlist']))
+                <div class="mb-6 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3.5 text-sm text-rose-950 flex items-start gap-2.5 shadow-2xs" role="alert">
+                    <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-rose-600 text-white text-xs font-bold">✕</span>
+                    <span class="font-medium">{{ $errors->first('registration') ?: $errors->first('waitlist') }}</span>
+                </div>
+            @endif
+
+            @yield('content')
+        </main>
+    </div>
+
+    <script>
+        const staffToggle = document.getElementById('staff-mobile-toggle');
+        const staffNav = document.getElementById('staff-sidebar-nav');
+        if (staffToggle && staffNav) {
+            staffToggle.addEventListener('click', () => {
+                staffNav.classList.toggle('hidden');
+            });
+        }
+    </script>
+    @stack('scripts')
+</body>
+</html>

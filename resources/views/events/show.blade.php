@@ -1,212 +1,234 @@
 @extends('layouts.app')
 
-@section('title', $event->title . ' · Cebu Event Check-in')
+@section('title', $event->title . ' · Cebu Events')
 
-@section('content')
-    <div class="mb-4">
-        <a href="{{ route('events.index') }}" class="inline-flex items-center gap-1 text-sm font-medium text-indigo-600 hover:text-indigo-800">
-            ← Back to all events
-        </a>
-    </div>
+@section('hero')
+    <section class="bg-gradient-to-b from-[#080C54] to-[#121870] text-white pb-14 pt-6 sm:pt-8">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <a href="{{ route('events.index') }}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-200 hover:text-white transition">
+                ← Back to all events
+            </a>
 
-    <div class="grid gap-6 lg:grid-cols-5">
-        {{-- Event Info Card --}}
-        <section class="lg:col-span-3 rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-xs">
-            <div class="flex flex-wrap items-center gap-2">
+            <div class="mt-4 flex flex-wrap items-center gap-2">
                 @if ($hasEnded)
-                    <span class="inline-flex items-center rounded-full bg-slate-200 text-slate-800 px-3 py-1 text-xs font-bold">
-                        Ended
-                    </span>
+                    <span class="inline-flex items-center rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-white">Ended</span>
                 @elseif ($isClosed)
-                    <span class="inline-flex items-center rounded-full bg-slate-200 text-slate-800 px-3 py-1 text-xs font-bold">
-                        Registration Closed
-                    </span>
+                    <span class="inline-flex items-center rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-white">Registration Closed</span>
                 @elseif ($isFull)
-                    <span class="inline-flex items-center rounded-full bg-rose-100 text-rose-800 px-3 py-1 text-xs font-bold">
-                        Full
-                    </span>
+                    <span class="inline-flex items-center rounded-full bg-rose-500/30 border border-rose-300/40 px-3 py-1 text-xs font-bold text-rose-100">Full</span>
                 @else
-                    <span class="inline-flex items-center rounded-full bg-emerald-100 text-emerald-800 px-3 py-1 text-xs font-bold">
+                    <span class="inline-flex items-center rounded-full bg-emerald-400/20 border border-emerald-300/40 px-3 py-1 text-xs font-bold text-emerald-100">
                         {{ $spotsLeft }} of {{ $event->capacity }} spots left
                     </span>
                 @endif
-
-                <span class="inline-flex items-center rounded-full bg-indigo-50 text-indigo-700 px-3 py-1 text-xs font-semibold">
+                <span class="inline-flex items-center rounded-full bg-[#E6E3FA]/15 px-3 py-1 text-xs font-semibold text-[#E6E3FA]">
                     Free Event
                 </span>
             </div>
 
-            <h1 class="mt-3 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+            <h1 class="mt-3 text-2xl sm:text-4xl font-extrabold tracking-tight">
                 {{ $event->title }}
             </h1>
+            <p class="mt-2 text-sm text-indigo-200">
+                {{ $event->formattedDate() }} · {{ $event->formattedTimeRange() }} · {{ $event->venue }}
+            </p>
+        </div>
+    </section>
+@endsection
 
-            <dl class="mt-5 grid gap-3 sm:grid-cols-2 rounded-xl bg-slate-50 border border-slate-200/80 p-4 text-sm">
-                <div>
-                    <dt class="text-xs font-semibold uppercase tracking-wider text-slate-500">Date</dt>
-                    <dd class="mt-0.5 font-semibold text-slate-900">{{ $event->formattedDate() }}</dd>
+@section('content')
+    <div class="-mt-10 relative z-10 grid gap-6 lg:grid-cols-5">
+        {{-- Event Details Elevated White Sheet --}}
+        <section class="lg:col-span-3 rounded-3xl border border-[#E4E2F2] bg-white p-6 sm:p-8 shadow-sm h-fit">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-[#64678A]">Schedule &amp; Venue</h2>
+
+            <dl class="mt-4 space-y-3">
+                <div class="flex items-center gap-3.5 rounded-2xl bg-[#F7F6FC] border border-[#EAE8F6] px-4 py-3.5">
+                    <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#E6E3FA] text-[#4B42E8] shrink-0">
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                    </span>
+                    <div>
+                        <dt class="text-[11px] font-bold uppercase tracking-wider text-[#64678A]">Date &amp; Time (Cebu)</dt>
+                        <dd class="text-sm font-bold text-[#111330]">{{ $event->formattedDate() }} · {{ $event->formattedTimeRange() }}</dd>
+                    </div>
                 </div>
-                <div>
-                    <dt class="text-xs font-semibold uppercase tracking-wider text-slate-500">Time (Cebu)</dt>
-                    <dd class="mt-0.5 font-semibold text-slate-900">{{ $event->formattedTimeRange() }}</dd>
-                </div>
-                <div class="sm:col-span-2">
-                    <dt class="text-xs font-semibold uppercase tracking-wider text-slate-500">Venue</dt>
-                    <dd class="mt-0.5 font-semibold text-slate-900">{{ $event->venue }}</dd>
+
+                <div class="flex items-center gap-3.5 rounded-2xl bg-[#F7F6FC] border border-[#EAE8F6] px-4 py-3.5">
+                    <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#E6E3FA] text-[#4B42E8] shrink-0">
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                    </span>
+                    <div>
+                        <dt class="text-[11px] font-bold uppercase tracking-wider text-[#64678A]">Venue</dt>
+                        <dd class="text-sm font-bold text-[#111330]">{{ $event->venue }}</dd>
+                    </div>
                 </div>
             </dl>
 
-            <div class="mt-6">
-                <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500">About this event</h2>
-                <p class="mt-2 text-slate-700 leading-relaxed whitespace-pre-line">{{ $event->description }}</p>
+            <div class="mt-6 pt-6 border-t border-[#F0EEF9]">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-[#64678A]">About this event</h2>
+                <p class="mt-2.5 text-sm sm:text-base text-[#3A3D5C] leading-relaxed whitespace-pre-line">{{ $event->description }}</p>
             </div>
         </section>
 
-        {{-- Registration Card --}}
-        <section class="lg:col-span-2 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs h-fit">
-            <h2 class="text-lg font-bold text-slate-900">Register for this event</h2>
+        {{-- AirPortr-style Pill Form Registration Sheet --}}
+        <section class="lg:col-span-2 rounded-3xl border border-[#E4E2F2] bg-white p-6 sm:p-7 shadow-md shadow-indigo-950/5 h-fit" data-tour="registration-card">
+            <h2 class="text-xl font-extrabold text-[#111330] tracking-tight">Reserve your pass</h2>
 
             @if ($hasEnded)
-                <div class="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
+                <div class="mt-4 rounded-2xl border border-[#E4E2F2] bg-[#F7F6FC] p-4 text-sm text-[#4B4E6D]">
                     <strong>Ended:</strong> This event has already taken place and is no longer accepting registrations.
                 </div>
                 <button type="button" disabled
-                        class="mt-4 w-full rounded-xl bg-slate-200 px-4 py-3 text-sm font-bold text-slate-500 cursor-not-allowed">
+                        class="mt-4 w-full rounded-full bg-slate-200 px-5 py-3.5 text-sm font-bold text-slate-500 cursor-not-allowed">
                     Registration Ended
                 </button>
             @elseif ($isClosed)
-                <div class="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
+                <div class="mt-4 rounded-2xl border border-[#E4E2F2] bg-[#F7F6FC] p-4 text-sm text-[#4B4E6D]">
                     <strong>Closed:</strong> Registration for this event is closed.
                 </div>
                 <button type="button" disabled
-                        class="mt-4 w-full rounded-xl bg-slate-200 px-4 py-3 text-sm font-bold text-slate-500 cursor-not-allowed">
+                        class="mt-4 w-full rounded-full bg-slate-200 px-5 py-3.5 text-sm font-bold text-slate-500 cursor-not-allowed">
                     Registration Closed
                 </button>
             @elseif ($isFull)
-                <div class="mt-4 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900">
+                <div class="mt-4 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900">
                     <p class="font-bold">Full — 0 of {{ $event->capacity }} spots left</p>
-                    <p class="mt-1 text-rose-800">All confirmed seats are taken. You can join the waitlist below and get notified if a spot opens.</p>
+                    <p class="mt-1 text-xs text-rose-800 leading-relaxed">All confirmed seats are taken. Join the waitlist below to be first in line when a spot opens.</p>
                 </div>
                 <button type="button" disabled
-                        class="mt-4 w-full rounded-xl bg-slate-200 px-4 py-3 text-sm font-bold text-slate-500 cursor-not-allowed">
+                        class="mt-4 w-full rounded-full bg-slate-200 px-5 py-3 text-sm font-bold text-slate-500 cursor-not-allowed">
                     Register (Event Full)
                 </button>
 
-                <div class="mt-6 pt-5 border-t border-slate-200">
-                    <h3 class="text-base font-bold text-slate-900">Join the Waitlist</h3>
-                    <p class="mt-1 text-xs text-slate-500">
-                        You'll get a waitlist position number. Waitlisted passes do not include an active QR ticket until promoted by staff.
+                <div class="mt-6 pt-5 border-t border-[#F0EEF9]">
+                    <h3 class="text-base font-extrabold text-[#111330]">Join the Waitlist</h3>
+                    <p class="mt-1 text-xs text-[#64678A]">
+                        You'll get a waitlist position number (no active QR until promoted by staff).
                     </p>
 
                     @if ($errors->has('event'))
-                        <div class="mt-3 rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-sm text-rose-900" role="alert">
+                        <div class="mt-3 rounded-2xl border border-rose-300 bg-rose-50 px-4 py-3 text-sm text-rose-900" role="alert">
                             {{ $errors->first('event') }}
                         </div>
                     @endif
 
-                    <form method="POST" action="{{ route('events.waitlist', $event) }}" class="mt-4 space-y-4" novalidate>
+                    <form method="POST" action="{{ route('events.waitlist', $event) }}" class="mt-4 space-y-3.5" novalidate>
                         @csrf
 
                         <div>
-                            <label for="wl_full_name" class="block text-sm font-semibold text-slate-800">Full Name</label>
-                            <input id="wl_full_name" name="full_name" type="text" required
-                                   value="{{ old('full_name') }}"
-                                   placeholder="e.g. Juan Dela Cruz"
-                                   class="mt-1.5 block w-full rounded-xl border px-3.5 py-2.5 text-sm shadow-xs focus:outline-none focus:ring-2 focus:ring-amber-500 {{ $errors->has('full_name') ? 'border-rose-400 bg-rose-50/40' : 'border-slate-300 bg-white' }}">
+                            <label for="wl_full_name" class="sr-only">Full Name</label>
+                            <div class="relative">
+                                <span class="pointer-events-none absolute inset-y-0 left-4 flex items-center text-[#4B42E8]">
+                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                </span>
+                                <input id="wl_full_name" name="full_name" type="text" required value="{{ old('full_name') }}"
+                                       placeholder="Full Name (e.g. Juan Dela Cruz)"
+                                       class="block w-full rounded-full border pl-11 pr-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4B42E8] {{ $errors->has('full_name') ? 'border-rose-400 bg-rose-50/40' : 'border-[#E4E2F2] bg-white' }}">
+                            </div>
                             @error('full_name')
-                                <p class="mt-1.5 text-xs font-medium text-rose-600">{{ $message }}</p>
+                                <p class="mt-1.5 pl-3 text-xs font-medium text-rose-600">{{ $message }}</p>
                             @enderror
                         </div>
 
                         <div>
-                            <label for="wl_email" class="block text-sm font-semibold text-slate-800">Email Address</label>
-                            <input id="wl_email" name="email" type="email" required
-                                   value="{{ old('email') }}"
-                                   placeholder="e.g. juan@example.com"
-                                   class="mt-1.5 block w-full rounded-xl border px-3.5 py-2.5 text-sm shadow-xs focus:outline-none focus:ring-2 focus:ring-amber-500 {{ $errors->has('email') ? 'border-rose-400 bg-rose-50/40' : 'border-slate-300 bg-white' }}">
+                            <label for="wl_email" class="sr-only">Email Address</label>
+                            <div class="relative">
+                                <span class="pointer-events-none absolute inset-y-0 left-4 flex items-center text-[#4B42E8]">
+                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+                                </span>
+                                <input id="wl_email" name="email" type="email" required value="{{ old('email') }}"
+                                       placeholder="Email Address (e.g. juan@example.com)"
+                                       class="block w-full rounded-full border pl-11 pr-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4B42E8] {{ $errors->has('email') ? 'border-rose-400 bg-rose-50/40' : 'border-[#E4E2F2] bg-white' }}">
+                            </div>
                             @error('email')
-                                <p class="mt-1.5 text-xs font-medium text-rose-600">{{ $message }}</p>
+                                <p class="mt-1.5 pl-3 text-xs font-medium text-rose-600">{{ $message }}</p>
                             @enderror
                         </div>
 
                         <div>
-                            <label for="wl_mobile" class="block text-sm font-semibold text-slate-800">Philippine Mobile Number</label>
-                            <input id="wl_mobile" name="mobile" type="tel" required
-                                   value="{{ old('mobile') }}"
-                                   placeholder="09171234567"
-                                   inputmode="numeric"
-                                   class="mt-1.5 block w-full rounded-xl border px-3.5 py-2.5 text-sm shadow-xs focus:outline-none focus:ring-2 focus:ring-amber-500 {{ $errors->has('mobile') ? 'border-rose-400 bg-rose-50/40' : 'border-slate-300 bg-white' }}">
-                            <p class="mt-1 text-xs text-slate-500">11 digits starting with 09</p>
+                            <label for="wl_mobile" class="sr-only">Philippine Mobile Number</label>
+                            <div class="relative">
+                                <span class="pointer-events-none absolute inset-y-0 left-4 flex items-center text-[#4B42E8]">
+                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+                                </span>
+                                <input id="wl_mobile" name="mobile" type="tel" required value="{{ old('mobile') }}"
+                                       placeholder="Mobile (09171234567)"
+                                       inputmode="numeric"
+                                       class="block w-full rounded-full border pl-11 pr-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4B42E8] {{ $errors->has('mobile') ? 'border-rose-400 bg-rose-50/40' : 'border-[#E4E2F2] bg-white' }}">
+                            </div>
                             @error('mobile')
-                                <p class="mt-1.5 text-xs font-medium text-rose-600">{{ $message }}</p>
+                                <p class="mt-1.5 pl-3 text-xs font-medium text-rose-600">{{ $message }}</p>
                             @enderror
                         </div>
 
                         <button type="submit"
-                                class="w-full rounded-xl bg-amber-500 px-4 py-3 text-sm font-bold text-slate-950 shadow-xs hover:bg-amber-400 transition cursor-pointer">
+                                class="w-full rounded-full bg-amber-500 px-5 py-3.5 text-sm font-bold text-[#111330] shadow-xs hover:bg-amber-400 transition cursor-pointer">
                             Join Waitlist
                         </button>
                     </form>
                 </div>
             @else
-                <p class="mt-1 text-xs text-slate-500">
-                    All fields are required. You'll get your QR ticket immediately.
+                <p class="mt-1 text-xs text-[#64678A]">
+                    Enter your details below to receive your instant QR pass.
                 </p>
 
                 @if ($errors->has('event'))
-                    <div class="mt-4 rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-sm text-rose-900" role="alert">
+                    <div class="mt-4 rounded-2xl border border-rose-300 bg-rose-50 px-4 py-3 text-sm text-rose-900" role="alert">
                         {{ $errors->first('event') }}
                     </div>
                 @endif
 
-                <form method="POST" action="{{ route('events.register', $event) }}" class="mt-4 space-y-4" novalidate>
+                <form method="POST" action="{{ route('events.register', $event) }}" class="mt-5 space-y-3.5" novalidate>
                     @csrf
 
                     <div>
-                        <label for="full_name" class="block text-sm font-semibold text-slate-800">
-                            Full Name
-                        </label>
-                        <input id="full_name" name="full_name" type="text" required
-                               value="{{ old('full_name') }}"
-                               placeholder="e.g. Juan Dela Cruz"
-                               autocomplete="name"
-                               class="mt-1.5 block w-full rounded-xl border px-3.5 py-2.5 text-sm shadow-xs focus:outline-none focus:ring-2 focus:ring-indigo-500 {{ $errors->has('full_name') ? 'border-rose-400 bg-rose-50/40' : 'border-slate-300 bg-white' }}">
+                        <label for="full_name" class="block pl-3 text-xs font-bold text-[#111330] mb-1">Full Name</label>
+                        <div class="relative">
+                            <span class="pointer-events-none absolute inset-y-0 left-4 flex items-center text-[#4B42E8]">
+                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            </span>
+                            <input id="full_name" name="full_name" type="text" required value="{{ old('full_name') }}"
+                                   placeholder="e.g. Juan Dela Cruz" autocomplete="name"
+                                   class="block w-full rounded-full border pl-11 pr-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4B42E8] {{ $errors->has('full_name') ? 'border-rose-400 bg-rose-50/40' : 'border-[#E4E2F2] bg-white' }}">
+                        </div>
                         @error('full_name')
-                            <p class="mt-1.5 text-xs font-medium text-rose-600">{{ $message }}</p>
+                            <p class="mt-1.5 pl-3 text-xs font-medium text-rose-600">{{ $message }}</p>
                         @enderror
                     </div>
 
                     <div>
-                        <label for="email" class="block text-sm font-semibold text-slate-800">
-                            Email Address
-                        </label>
-                        <input id="email" name="email" type="email" required
-                               value="{{ old('email') }}"
-                               placeholder="e.g. juan@example.com"
-                               autocomplete="email"
-                               class="mt-1.5 block w-full rounded-xl border px-3.5 py-2.5 text-sm shadow-xs focus:outline-none focus:ring-2 focus:ring-indigo-500 {{ $errors->has('email') ? 'border-rose-400 bg-rose-50/40' : 'border-slate-300 bg-white' }}">
+                        <label for="email" class="block pl-3 text-xs font-bold text-[#111330] mb-1">Email Address</label>
+                        <div class="relative">
+                            <span class="pointer-events-none absolute inset-y-0 left-4 flex items-center text-[#4B42E8]">
+                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+                            </span>
+                            <input id="email" name="email" type="email" required value="{{ old('email') }}"
+                                   placeholder="e.g. juan@example.com" autocomplete="email"
+                                   class="block w-full rounded-full border pl-11 pr-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4B42E8] {{ $errors->has('email') ? 'border-rose-400 bg-rose-50/40' : 'border-[#E4E2F2] bg-white' }}">
+                        </div>
                         @error('email')
-                            <p class="mt-1.5 text-xs font-medium text-rose-600">{{ $message }}</p>
+                            <p class="mt-1.5 pl-3 text-xs font-medium text-rose-600">{{ $message }}</p>
                         @enderror
                     </div>
 
                     <div>
-                        <label for="mobile" class="block text-sm font-semibold text-slate-800">
-                            Philippine Mobile Number
-                        </label>
-                        <input id="mobile" name="mobile" type="tel" required
-                               value="{{ old('mobile') }}"
-                               placeholder="09171234567"
-                               inputmode="numeric"
-                               autocomplete="tel"
-                               class="mt-1.5 block w-full rounded-xl border px-3.5 py-2.5 text-sm shadow-xs focus:outline-none focus:ring-2 focus:ring-indigo-500 {{ $errors->has('mobile') ? 'border-rose-400 bg-rose-50/40' : 'border-slate-300 bg-white' }}">
-                        <p class="mt-1 text-xs text-slate-500">11 digits starting with 09</p>
+                        <label for="mobile" class="block pl-3 text-xs font-bold text-[#111330] mb-1">Philippine Mobile Number</label>
+                        <div class="relative">
+                            <span class="pointer-events-none absolute inset-y-0 left-4 flex items-center text-[#4B42E8]">
+                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+                            </span>
+                            <input id="mobile" name="mobile" type="tel" required value="{{ old('mobile') }}"
+                                   placeholder="09171234567" inputmode="numeric" autocomplete="tel"
+                                   class="block w-full rounded-full border pl-11 pr-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4B42E8] {{ $errors->has('mobile') ? 'border-rose-400 bg-rose-50/40' : 'border-[#E4E2F2] bg-white' }}">
+                        </div>
+                        <p class="mt-1 pl-3 text-[11px] text-[#64678A]">11 digits starting with 09</p>
                         @error('mobile')
-                            <p class="mt-1 text-xs font-medium text-rose-600">{{ $message }}</p>
+                            <p class="mt-1 pl-3 text-xs font-medium text-rose-600">{{ $message }}</p>
                         @enderror
                     </div>
 
                     <button type="submit"
-                            class="w-full rounded-xl bg-indigo-600 px-4 py-3 text-sm font-bold text-white shadow-xs hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition cursor-pointer">
+                            class="mt-2 w-full rounded-full bg-[#4B42E8] px-5 py-3.5 text-sm font-bold text-white shadow-sm hover:bg-[#3D34D6] focus:outline-none focus:ring-2 focus:ring-[#4B42E8] focus:ring-offset-2 transition cursor-pointer">
                         Register &amp; Get QR Ticket
                     </button>
                 </form>

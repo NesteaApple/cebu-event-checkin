@@ -1,39 +1,40 @@
-@extends('layouts.app')
+@extends('layouts.staff')
 
-@section('title', 'Door Check-in · Staff')
+@section('title', 'Door Check-in · Cebu Events Staff')
 
 @section('content')
-    <div class="max-w-2xl mx-auto space-y-6">
+    <div class="max-w-2xl mx-auto space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
-                <h1 class="text-2xl font-extrabold tracking-tight text-slate-900">Door Check-in</h1>
-                <p class="text-sm text-slate-600">Select an event, then scan a QR code with your camera or type the code below.</p>
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#111330]">Door Check-in</h1>
+                <p class="text-sm text-[#64678A]">Select an event, then scan a QR code or type the ticket code.</p>
             </div>
 
             @if ($selectedEvent)
                 <div id="live-counter"
-                     class="inline-flex items-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2 text-sm font-bold text-indigo-900">
+                     class="inline-flex items-center gap-2 rounded-full bg-[#E6E3FA] border border-[#D7D3F5] px-4 py-2 text-sm font-extrabold text-[#080C54] self-start">
                     <span id="checked-in-count">{{ $counts['checked_in'] }}</span>
-                    <span class="text-indigo-400">/</span>
+                    <span class="text-[#64678A]">/</span>
                     <span id="registered-count">{{ $counts['registered'] }}</span>
-                    <span class="font-medium text-indigo-700">checked in</span>
+                    <span class="font-semibold text-[#4B42E8]">checked in</span>
                 </div>
             @endif
         </div>
 
         @if ($events->isEmpty())
-            <div class="rounded-2xl border border-slate-200 bg-white p-6 text-center text-slate-600">
+            <div class="rounded-3xl border border-[#E4E2F2] bg-white p-8 text-center text-[#64678A]">
                 No events found in the database.
             </div>
         @else
-            {{-- Event Selector --}}
-            <form method="GET" action="{{ route('staff.checkin.index') }}" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-                <label for="event_selector" class="block text-xs font-bold uppercase tracking-wider text-slate-500">
+            {{-- Active Event Selector Pill Sheet --}}
+            <form method="GET" action="{{ route('staff.checkin.index') }}"
+                  class="rounded-3xl border border-[#E4E2F2] bg-white p-5 shadow-sm" data-tour="checkin-event">
+                <label for="event_selector" class="block pl-2 text-[11px] font-bold uppercase tracking-wider text-[#64678A]">
                     Active Event
                 </label>
                 <div class="mt-2 flex flex-col sm:flex-row gap-3">
                     <select id="event_selector" name="event_id" onchange="this.form.submit()"
-                            class="flex-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            class="flex-1 rounded-full border border-[#E4E2F2] bg-[#FAF9FE] px-4 py-3 text-sm font-bold text-[#111330] focus:outline-none focus:ring-2 focus:ring-[#4B42E8]">
                         @foreach ($events as $ev)
                             <option value="{{ $ev->id }}" @selected($selectedEvent && $selectedEvent->id === $ev->id)>
                                 {{ $ev->title }} — {{ $ev->formattedDate() }} ({{ strtoupper($ev->status) }})
@@ -42,14 +43,14 @@
                     </select>
                     @if ($selectedEvent)
                         <a href="{{ route('staff.attendees.index', $selectedEvent) }}"
-                           class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
-                            View Attendee List
+                           class="inline-flex items-center justify-center rounded-full border border-[#E4E2F2] bg-white px-5 py-3 text-sm font-bold text-[#111330] hover:bg-[#F3F2FA] transition">
+                            Attendee List
                         </a>
                     @endif
                 </div>
 
                 @if ($selectedEvent && ! $selectedEvent->isEventDay())
-                    <p class="mt-3 rounded-lg bg-amber-50 border border-amber-200 px-3 py-2 text-xs font-medium text-amber-900">
+                    <p class="mt-3 rounded-2xl bg-amber-50 border border-amber-200 px-4 py-2.5 text-xs font-semibold text-amber-900">
                         Notice: This event is scheduled for <strong>{{ $selectedEvent->formattedDate() }}</strong>. Check-in is only enabled on the event day.
                     </p>
                 @endif
@@ -78,11 +79,11 @@
             @endphp
 
             <div id="result-banner"
-                 class="rounded-2xl border-2 p-5 shadow-xs transition {{ $bannerClasses }}"
+                 class="rounded-3xl border-2 p-5 shadow-sm transition {{ $bannerClasses }}"
                  role="status" aria-live="assertive">
                 <div class="flex items-start gap-4">
                     <span id="result-icon"
-                          class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-xl font-extrabold {{ $badgeClasses }}">
+                          class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-xl font-extrabold {{ $badgeClasses }}">
                         {{ $iconSymbol }}
                     </span>
                     <div class="min-w-0 flex-1">
@@ -102,62 +103,62 @@
             </div>
 
             @if ($selectedEvent)
-                {{-- Camera QR Scanner Card (Level 3) --}}
-                <section class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs space-y-4">
+                {{-- AirPortr-style Midnight Navy Camera QR Scanner Card --}}
+                <section class="rounded-3xl bg-[#080C54] text-white p-5 sm:p-6 shadow-md space-y-4" data-tour="checkin-camera">
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <div>
-                            <h2 class="text-sm font-bold text-slate-900">Camera QR Scanner</h2>
-                            <p id="camera-status" class="text-xs text-slate-500">
+                            <h2 class="text-base font-extrabold tracking-tight">Camera QR Scanner</h2>
+                            <p id="camera-status" class="text-xs text-indigo-200 mt-0.5">
                                 Point your phone or laptop camera at an attendee's QR ticket.
                             </p>
                         </div>
                         <button type="button" id="toggle-camera-btn"
-                                class="rounded-xl bg-slate-900 px-4 py-2 text-xs sm:text-sm font-bold text-white hover:bg-slate-800 transition cursor-pointer">
+                                class="rounded-full bg-[#4B42E8] px-5 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-[#3D34D6] transition cursor-pointer">
                             Start Camera
                         </button>
                     </div>
 
-                    <div id="camera-error" class="hidden rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-800"></div>
+                    <div id="camera-error" class="hidden rounded-2xl border border-rose-400/40 bg-rose-500/20 px-4 py-3 text-xs text-rose-100"></div>
 
                     <div id="camera-wrapper" class="hidden">
-                        <div id="qr-reader" class="w-full max-w-md mx-auto overflow-hidden rounded-xl border border-slate-200 bg-slate-950"></div>
-                        <p id="camera-countdown" class="mt-2 text-center text-xs font-semibold text-indigo-700 hidden"></p>
+                        <div id="qr-reader" class="w-full max-w-md mx-auto overflow-hidden rounded-2xl border-2 border-white/20 bg-slate-950"></div>
+                        <p id="camera-countdown" class="mt-2.5 text-center text-xs font-bold text-emerald-300 hidden"></p>
                     </div>
                 </section>
 
-                {{-- Manual / USB Scanner Input Fallback --}}
+                {{-- Manual / USB Scanner Input Pill Card --}}
                 <form id="checkin-form" method="POST" action="{{ route('staff.checkin.scan') }}"
-                      class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs space-y-4">
+                      class="rounded-3xl border border-[#E4E2F2] bg-white p-5 sm:p-6 shadow-sm space-y-3" data-tour="checkin-manual">
                     @csrf
                     <input type="hidden" name="event_id" id="checkin-event-id" value="{{ $selectedEvent->id }}">
 
                     <div>
-                        <label for="ticket_code" class="block text-sm font-bold text-slate-800">
+                        <label for="ticket_code" class="block pl-2 text-sm font-extrabold text-[#111330]">
                             Manual Ticket Code Entry (or USB Scanner)
                         </label>
-                        <div class="mt-2 flex flex-col sm:flex-row gap-3">
+                        <div class="mt-2.5 flex flex-col sm:flex-row gap-3">
                             <input id="ticket_code" name="ticket_code" type="text" required autofocus
                                    autocomplete="off"
                                    placeholder="Scan or type ticket code (e.g. CDM-...)"
-                                   class="flex-1 rounded-xl border border-slate-300 px-4 py-3 font-mono text-base uppercase shadow-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                   class="flex-1 rounded-full border border-[#E4E2F2] bg-[#FAF9FE] px-5 py-3.5 font-mono text-sm sm:text-base uppercase focus:outline-none focus:ring-2 focus:ring-[#4B42E8]">
                             <button type="submit" id="checkin-submit"
-                                    class="rounded-xl bg-indigo-600 px-6 py-3 text-sm font-bold text-white shadow-xs hover:bg-indigo-700 transition cursor-pointer">
+                                    class="rounded-full bg-[#4B42E8] px-7 py-3.5 text-sm font-bold text-white shadow-sm hover:bg-[#3D34D6] transition cursor-pointer">
                                 Check In
                             </button>
                         </div>
                         @error('ticket_code')
-                            <p class="mt-1.5 text-xs font-medium text-rose-600">{{ $message }}</p>
+                            <p class="mt-1.5 pl-3 text-xs font-medium text-rose-600">{{ $message }}</p>
                         @enderror
-                        <p class="mt-2 text-xs text-slate-500">
+                        <p class="mt-2 pl-2 text-xs text-[#64678A]">
                             Works anytime as a fallback if the camera is unavailable, or with USB/Bluetooth QR scanners.
                         </p>
                     </div>
                 </form>
 
                 {{-- Session Recent Scans --}}
-                <section id="recent-scans-box" class="hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Recent Scans (This Session)</h2>
-                    <ul id="recent-scans-list" class="divide-y divide-slate-100 text-sm"></ul>
+                <section id="recent-scans-box" class="hidden rounded-3xl border border-[#E4E2F2] bg-white p-5 shadow-sm">
+                    <h2 class="text-[11px] font-bold uppercase tracking-wider text-[#64678A] mb-3">Recent Scans (This Session)</h2>
+                    <ul id="recent-scans-list" class="divide-y divide-[#F0EEF9] text-sm"></ul>
                 </section>
             @endif
         @endif
@@ -179,7 +180,6 @@
     const recentBox = document.getElementById('recent-scans-box');
     const recentList = document.getElementById('recent-scans-list');
 
-    // Camera UI elements
     const toggleCameraBtn = document.getElementById('toggle-camera-btn');
     const cameraWrapper = document.getElementById('camera-wrapper');
     const cameraStatus = document.getElementById('camera-status');
@@ -188,20 +188,20 @@
 
     const colorStyles = {
         green: {
-            banner: 'rounded-2xl border-2 p-5 shadow-xs transition border-emerald-500 bg-emerald-50 text-emerald-950',
-            icon: 'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-xl font-extrabold bg-emerald-600 text-white',
+            banner: 'rounded-3xl border-2 p-5 shadow-sm transition border-emerald-500 bg-emerald-50 text-emerald-950',
+            icon: 'inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-xl font-extrabold bg-emerald-600 text-white',
             symbol: '✓',
             pill: 'bg-emerald-100 text-emerald-800',
         },
         yellow: {
-            banner: 'rounded-2xl border-2 p-5 shadow-xs transition border-amber-500 bg-amber-50 text-amber-950',
-            icon: 'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-xl font-extrabold bg-amber-500 text-slate-950',
+            banner: 'rounded-3xl border-2 p-5 shadow-sm transition border-amber-500 bg-amber-50 text-amber-950',
+            icon: 'inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-xl font-extrabold bg-amber-500 text-slate-950',
             symbol: '!',
             pill: 'bg-amber-100 text-amber-900',
         },
         red: {
-            banner: 'rounded-2xl border-2 p-5 shadow-xs transition border-rose-500 bg-rose-50 text-rose-950',
-            icon: 'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-xl font-extrabold bg-rose-600 text-white',
+            banner: 'rounded-3xl border-2 p-5 shadow-sm transition border-rose-500 bg-rose-50 text-rose-950',
+            icon: 'inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-xl font-extrabold bg-rose-600 text-white',
             symbol: '✕',
             pill: 'bg-rose-100 text-rose-800',
         },
@@ -243,16 +243,16 @@
             li.className = 'py-2.5 flex items-center justify-between gap-3';
             const left = document.createElement('div');
             const nameStrong = document.createElement('span');
-            nameStrong.className = 'font-semibold text-slate-900';
+            nameStrong.className = 'font-bold text-[#111330]';
             nameStrong.textContent = data.attendee_name || data.ticket_code || 'Unknown';
             const codeSpan = document.createElement('span');
-            codeSpan.className = 'ml-2 font-mono text-xs text-slate-500';
+            codeSpan.className = 'ml-2 font-mono text-xs text-[#64678A]';
             codeSpan.textContent = data.ticket_code || '';
             left.appendChild(nameStrong);
             left.appendChild(codeSpan);
 
             const pill = document.createElement('span');
-            pill.className = `shrink-0 rounded-full px-2.5 py-0.5 text-xs font-bold ${style.pill}`;
+            pill.className = `shrink-0 rounded-full px-3 py-0.5 text-xs font-bold ${style.pill}`;
             pill.textContent = data.headline;
 
             li.appendChild(left);
@@ -317,7 +317,6 @@
         });
     }
 
-    // Camera QR Scanner (html5-qrcode) with 2-second auto-reset between scans
     let html5QrCode = null;
     let cameraRunning = false;
     let scanPaused = false;
@@ -335,7 +334,7 @@
         if (cameraCountdown) cameraCountdown.classList.add('hidden');
         if (toggleCameraBtn) {
             toggleCameraBtn.textContent = 'Start Camera';
-            toggleCameraBtn.className = 'rounded-xl bg-slate-900 px-4 py-2 text-xs sm:text-sm font-bold text-white hover:bg-slate-800 transition cursor-pointer';
+            toggleCameraBtn.className = 'rounded-full bg-[#4B42E8] px-5 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-[#3D34D6] transition cursor-pointer';
         }
         if (cameraStatus) cameraStatus.textContent = 'Camera stopped. You can restart it or use manual entry below.';
     }
@@ -372,7 +371,6 @@
                         });
                     }
 
-                    // Show result for 2 seconds, then automatically resume scanning
                     if (cameraCountdown) {
                         cameraCountdown.textContent = 'Ready for next scan in 2 seconds...';
                         cameraCountdown.classList.remove('hidden');
@@ -390,7 +388,7 @@
 
             cameraRunning = true;
             toggleCameraBtn.textContent = 'Stop Camera';
-            toggleCameraBtn.className = 'rounded-xl bg-rose-600 px-4 py-2 text-xs sm:text-sm font-bold text-white hover:bg-rose-700 transition cursor-pointer';
+            toggleCameraBtn.className = 'rounded-full bg-rose-600 px-5 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-rose-700 transition cursor-pointer';
             cameraStatus.textContent = 'Camera active — point at a QR ticket to check in.';
         } catch (err) {
             cameraWrapper.classList.add('hidden');
