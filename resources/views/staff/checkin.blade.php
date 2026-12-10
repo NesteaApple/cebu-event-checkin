@@ -154,6 +154,15 @@
                                 </button>
                             </div>
 
+                            <div id="camera-select-wrap" class="hidden flex flex-wrap items-center gap-2.5 pt-1">
+                                <label for="camera-select" class="text-[11px] font-bold uppercase tracking-wider text-indigo-200/90">
+                                    Camera
+                                </label>
+                                <select id="camera-select"
+                                        class="min-w-0 flex-1 max-w-full truncate rounded-full border border-white/25 bg-white/95 px-4 py-2 text-xs font-bold text-[#111330] focus:outline-none focus:ring-2 focus:ring-[#A5A0FF]">
+                                </select>
+                            </div>
+
                             <div id="camera-error" class="hidden rounded-2xl border border-rose-400/40 bg-rose-500/20 px-4 py-3 text-xs text-rose-100"></div>
 
                             <div id="camera-wrapper" class="hidden">
@@ -267,6 +276,8 @@
     const cameraStatus = document.getElementById('camera-status');
     const cameraError = document.getElementById('camera-error');
     const cameraCountdown = document.getElementById('camera-countdown');
+    const cameraSelectWrap = document.getElementById('camera-select-wrap');
+    const cameraSelect = document.getElementById('camera-select');
 
     const colorStyles = {
         green: {
@@ -429,7 +440,37 @@
         if (cameraStatus) cameraStatus.textContent = 'Camera stopped. You can restart it or use manual entry below.';
     }
 
-    async function startCamera() {
+    function rankCameras(devices) {
+        const isVirtualOrIr = (label) => /virtual|obs|droidcam|iriun|phone link|snap|ir camera|infrared|manycam|epoccam/i.test(label || '');
+        const isRear = (label) => /back|rear|environment/i.test(label || '');
+
+        return [...devices].sort((a, b) => {
+            const score = (d) => {
+                if (isVirtualOrIr(d.label)) return 2;
+                if (isRear(d.label)) return 0;
+                return 1;
+            };
+            return score(a) - score(b);
+        });
+    }
+
+    function populateCameraSelect(devices, activeId) {
+        if (!cameraSelect || !cameraSelectWrap || devices.length <= 1) {
+            if (cameraSelectWrap) cameraSelectWrap.classList.add('hidden');
+            return;
+        }
+        cameraSelect.innerHTML = '';
+        devices.forEach((device, idx) => {
+            const opt = document.createElement('option');
+            opt.value = device.id;
+            opt.textContent = device.label || `Camera ${idx + 1}`;
+            if (device.id === activeId) opt.selected = true;
+            cameraSelect.appendChild(opt);
+        });
+        cameraSelectWrap.classList.remove('hidden');
+    }
+
+    async function startCamera(preferredDeviceId = null) {
         if (!window.Html5Qrcode) {
             cameraError.textContent = 'QR scanner library failed to load. Please use manual code entry below.';
             cameraError.classList.remove('hidden');
@@ -482,16 +523,19 @@
             }, 2000);
         };
 
-        // Build ordered camera candidates:
-        // 1) Prefer phone rear camera first, then fall back to any available laptop/desktop webcam.
+        // Rank cameras: rear phone cameras first, real webcams next, virtual/IR cameras last.
+        let orderedDevices = [];
         const candidates = [];
+        if (preferredDeviceId) {
+            candidates.push(preferredDeviceId);
+        }
+
         try {
             const devices = await window.Html5Qrcode.getCameras();
             if (Array.isArray(devices) && devices.length > 0) {
-                const rear = devices.find((d) => /back|rear|environment/i.test(d.label || ''));
-                if (rear) candidates.push(rear.id);
-                for (const device of devices) {
-                    if (!rear || device.id !== rear.id) {
+                orderedDevices = rankCameras(devices);
+                for (const device of orderedDevices) {
+                    if (device.id !== preferredDeviceId) {
                         candidates.push(device.id);
                     }
                 }
@@ -499,16 +543,19 @@
         } catch (_) {
             // Permission not granted yet or getCameras unsupported; fall back to facingMode constraints.
         }
-        candidates.push({ facingMode: 'environment' }, { facingMode: 'user' });
+
+        if (!preferredDeviceId) {
+            candidates.push({ facingMode: 'environment' }, { facingMode: 'user' });
+        }
 
         let lastError = null;
-        let started = false;
+        let startedCandidate = null;
 
         for (const candidate of candidates) {
             try {
                 html5QrCode = new window.Html5Qrcode('qr-reader');
                 await html5QrCode.start(candidate, scannerConfig, onScanSuccess, () => {});
-                started = true;
+                startedCandidate = candidate;
                 break;
             } catch (err) {
                 lastError = err;
@@ -521,8 +568,20 @@
             }
         }
 
-        if (started) {
+        if (startedCandidate !== null) {
             cameraRunning = true;
+            if (orderedDevices.length === 0) {
+                try {
+                    const devices = await window.Html5Qrcode.getCameras();
+                    if (Array.isArray(devices) && devices.length > 0) {
+                        orderedDevices = rankCameras(devices);
+                    }
+                } catch (_) {}
+            }
+            populateCameraSelect(
+                orderedDevices,
+                typeof startedCandidate === 'string' ? startedCandidate : orderedDevices[0]?.id
+            );
             toggleCameraBtn.querySelector('span').textContent = 'Stop Camera';
             toggleCameraBtn.className = 'btn-lift inline-flex items-center gap-2 rounded-full bg-rose-600 px-5 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-rose-700 shadow-xs cursor-pointer';
             cameraStatus.textContent = 'Camera active — point at a QR ticket to check in.';
@@ -530,18 +589,29 @@
         }
 
         cameraWrapper.classList.add('hidden');
+        if (orderedDevices.length > 1) {
+            populateCameraSelect(orderedDevices, preferredDeviceId || orderedDevices[0]?.id);
+        }
         const msg = String(lastError?.message || lastError || '');
         if (/NotAllowedError|Permission denied/i.test(msg)) {
             cameraError.textContent = 'Camera permission was denied in your browser. Allow camera access in the address bar, or use manual entry below.';
         } else if (/NotReadableError|TrackStartError|in use|Could not start video/i.test(msg)) {
-            cameraError.textContent = 'Your camera appears busy in another app or browser tab. Close the other camera app and try again, or use manual entry below.';
+            cameraError.textContent = 'Camera is busy or unavailable (check if another app is using it or switch camera above / in browser settings). Manual entry is ready below.';
         } else if (/NotFoundError|Requested device not found/i.test(msg)) {
             cameraError.textContent = 'No camera was detected on this device. You can use manual ticket entry or a USB scanner below.';
         } else {
-            cameraError.textContent = 'Could not start camera on this device. Check browser permissions or use manual code entry below.';
+            cameraError.textContent = 'Could not start camera on this device. Check browser camera settings or use manual code entry below.';
         }
         cameraError.classList.remove('hidden');
         cameraStatus.textContent = 'Camera unavailable — manual entry is ready below.';
+    }
+
+    if (cameraSelect) {
+        cameraSelect.addEventListener('change', () => {
+            if (cameraSelect.value) {
+                startCamera(cameraSelect.value);
+            }
+        });
     }
 
     if (toggleCameraBtn) {
@@ -549,7 +619,7 @@
             if (cameraRunning) {
                 stopCamera();
             } else {
-                startCamera();
+                startCamera(cameraSelect && cameraSelect.value ? cameraSelect.value : null);
             }
         });
     }
