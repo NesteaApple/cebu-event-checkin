@@ -57,7 +57,7 @@
 
                 <a href="{{ route('staff.checkin.index') }}"
                    data-tour="sidebar-checkin"
-                   class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('staff.checkin.*') ? 'bg-[#080C54] text-white shadow-xs' : 'text-[#4B4E6D] hover:bg-[#F3F2FA] hover:text-[#111330]' }}">
+                   class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('staff.checkin.*') ? 'bg-[#E6E3FA] text-[#080C54]' : 'text-[#4B4E6D] hover:bg-[#F3F2FA] hover:text-[#111330]' }}">
                     <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M9 12l2 2 4-4"/></svg>
                     <span>Door Check-in</span>
                 </a>
@@ -128,22 +128,22 @@
             </nav>
         </div>
 
-        {{-- Refined Desktop Profile Card (No Truncation, Clean Full-Width Sign Out) --}}
-        <div class="hidden md:block p-4 border-t border-[#F0EEF9] bg-[#FAF9FE] space-y-3">
-            <div class="flex items-center gap-3">
-                <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#080C54] text-white text-xs font-bold shadow-2xs">
-                    {{ $initials }}
-                </span>
-                <div class="min-w-0 flex-1">
-                    <div class="text-sm font-bold text-[#111330] truncate" title="{{ $staffUser->name }}">{{ $displayName }}</div>
-                    <span class="mt-0.5 inline-flex items-center gap-1 rounded-full bg-[#E6E3FA] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#1E1B5E]">
-                        <span class="h-1.5 w-1.5 rounded-full bg-[#4B42E8]"></span>
-                        {{ str_replace('_', ' ', $staffUser->role) }}
-                    </span>
-                </div>
+        {{-- Centered Bottom-Left Profile Card (Avatar -> Name -> Role -> Sign Out) --}}
+        <div class="hidden md:flex flex-col items-center text-center p-5 border-t border-[#F0EEF9] bg-[#FAF9FE]">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#080C54] text-white text-sm font-bold shadow-xs ring-4 ring-[#E6E3FA]">
+                {{ $initials }}
+            </span>
+
+            <div class="mt-2.5 text-sm font-bold text-[#111330] max-w-full truncate" title="{{ $staffUser->name }}">
+                {{ $displayName }}
             </div>
 
-            <form method="POST" action="{{ route('staff.logout') }}">
+            <span class="mt-1 inline-flex items-center gap-1.5 rounded-full bg-[#E6E3FA] px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#1E1B5E]">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#4B42E8]"></span>
+                {{ str_replace('_', ' ', $staffUser->role) }}
+            </span>
+
+            <form method="POST" action="{{ route('staff.logout') }}" class="mt-3.5 w-full">
                 @csrf
                 <button type="submit"
                         class="btn-lift w-full inline-flex items-center justify-center gap-2 rounded-full border border-[#E4E2F2] bg-white px-4 py-2 text-xs font-bold text-[#4B4E6D] hover:text-rose-700 hover:border-rose-200 hover:bg-rose-50 whitespace-nowrap cursor-pointer">

@@ -27,37 +27,43 @@
                     <span class="text-base sm:text-lg font-extrabold tracking-tight">Cebu Events</span>
                 </a>
 
-                {{-- Desktop Public Nav --}}
-                <nav class="hidden sm:flex items-center gap-2 text-sm font-semibold">
-                    <a href="{{ route('events.index') }}"
-                       data-tour="nav-events"
-                       class="px-4 py-2 rounded-full transition {{ request()->routeIs('events.*') ? 'bg-white text-[#080C54]' : 'text-indigo-100 hover:bg-white/10 hover:text-white' }}">
-                        Events
-                    </a>
-                    <a href="{{ route('tickets.lookup.form') }}"
-                       data-tour="nav-lookup"
-                       class="px-4 py-2 rounded-full transition {{ request()->routeIs('tickets.*') ? 'bg-white text-[#080C54]' : 'text-indigo-100 hover:bg-white/10 hover:text-white' }}">
-                        Find My Ticket
-                    </a>
+                {{-- Desktop Public Nav (Balanced Segmented Group + Uniform Utility Pills) --}}
+                <nav class="hidden sm:flex items-center gap-2.5 text-sm font-semibold">
+                    <div class="inline-flex items-center rounded-full bg-white/10 p-1 border border-white/10">
+                        <a href="{{ route('events.index') }}"
+                           data-tour="nav-events"
+                           class="inline-flex items-center h-8 px-4 rounded-full transition {{ request()->routeIs('events.*') ? 'bg-white text-[#080C54] shadow-2xs' : 'text-indigo-100 hover:text-white' }}">
+                            Events
+                        </a>
+                        <a href="{{ route('tickets.lookup.form') }}"
+                           data-tour="nav-lookup"
+                           class="inline-flex items-center h-8 px-4 rounded-full transition {{ request()->routeIs('tickets.*') ? 'bg-white text-[#080C54] shadow-2xs' : 'text-indigo-100 hover:text-white' }}">
+                            Find My Ticket
+                        </a>
+                    </div>
+
+                    <span class="h-5 w-px bg-white/15"></span>
 
                     @auth('staff')
                         <a href="{{ route('staff.dashboard') }}"
                            data-tour="nav-staff"
-                           class="ml-1 px-4 py-2 rounded-full bg-[#4B42E8] text-white hover:bg-[#3D34D6] transition">
-                            Staff Console →
+                           class="btn-lift inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-[#4B42E8] text-white hover:bg-[#3D34D6] transition">
+                            <span>Staff Console</span>
+                            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                         </a>
                     @else
                         <a href="{{ route('staff.login') }}"
                            data-tour="nav-staff"
-                           class="ml-1 px-4 py-2 rounded-full transition {{ request()->routeIs('staff.login') ? 'bg-white text-[#080C54]' : 'bg-white/10 border border-white/20 text-white hover:bg-white/20' }}">
-                            Staff Sign In
+                           class="btn-lift inline-flex items-center gap-1.5 h-9 px-4 rounded-full transition {{ request()->routeIs('staff.login') ? 'bg-white text-[#080C54]' : 'bg-white/10 border border-white/15 text-white hover:bg-white/20' }}">
+                            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            <span>Staff Sign In</span>
                         </a>
                     @endauth
 
                     <button type="button" data-start-tour
-                            class="ml-1 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-white/15 bg-white/5 text-xs font-semibold text-indigo-100 hover:text-white hover:bg-white/15 transition cursor-pointer">
-                        <span class="inline-flex h-4 w-4 items-center justify-center rounded-full bg-white/20 text-[10px] font-bold">?</span>
-                        <span>Tour</span>
+                            class="btn-lift inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full text-indigo-200 hover:text-white hover:bg-white/10 transition cursor-pointer">
+                        <span class="inline-flex h-4 w-4 items-center justify-center rounded-full border border-indigo-300/60 text-[10px] font-bold">?</span>
+                        <span class="text-xs font-semibold">Tour</span>
                     </button>
                 </nav>
 

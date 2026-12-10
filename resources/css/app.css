@@ -17,11 +17,28 @@
     --color-ink-500: #64678A;
 }
 
-/* Smooth page, card, and tactile button motion */
-@keyframes pageEnter {
+/* Prevent horizontal layout shift / scrollbar flicker on page loads */
+html {
+    scrollbar-gutter: stable;
+}
+
+/* Uniform custom chevron & balanced spacing for ALL select dropdowns */
+select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234B4E6D' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 16px 16px;
+    padding-right: 2.75rem !important;
+}
+
+/* Smooth chunk-by-chunk page animations (no overflow/scrollbar flicker) */
+@keyframes chunkEnter {
     from {
         opacity: 0;
-        transform: translateY(10px);
+        transform: translateY(8px);
     }
     to {
         opacity: 1;
@@ -32,7 +49,7 @@
 @keyframes popIn {
     0% {
         opacity: 0;
-        transform: scale(0.97) translateY(6px);
+        transform: scale(0.97) translateY(4px);
     }
     100% {
         opacity: 1;
@@ -41,19 +58,32 @@
 }
 
 .page-enter {
-    animation: pageEnter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    overflow-x: clip;
 }
+
+/* Automatically stagger direct children inside main page wrappers */
+.page-enter > div > *,
+.page-enter > section,
+.stagger-grid > * {
+    animation: chunkEnter 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.page-enter > div > *:nth-child(1),
+.stagger-grid > *:nth-child(1) { animation-delay: 0ms; }
+.page-enter > div > *:nth-child(2),
+.stagger-grid > *:nth-child(2) { animation-delay: 55ms; }
+.page-enter > div > *:nth-child(3),
+.stagger-grid > *:nth-child(3) { animation-delay: 110ms; }
+.page-enter > div > *:nth-child(4),
+.stagger-grid > *:nth-child(4) { animation-delay: 165ms; }
+.page-enter > div > *:nth-child(5),
+.stagger-grid > *:nth-child(5) { animation-delay: 220ms; }
+.page-enter > div > *:nth-child(6),
+.stagger-grid > *:nth-child(6) { animation-delay: 260ms; }
 
 .pop-in {
     animation: popIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-
-.stagger-grid > * {
-    animation: pageEnter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-.stagger-grid > *:nth-child(2) { animation-delay: 45ms; }
-.stagger-grid > *:nth-child(3) { animation-delay: 90ms; }
-.stagger-grid > *:nth-child(4) { animation-delay: 135ms; }
 
 .btn-lift {
     transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -70,7 +100,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .page-enter,
+    .page-enter > div > *,
+    .page-enter > section,
     .pop-in,
     .stagger-grid > * {
         animation: none !important;

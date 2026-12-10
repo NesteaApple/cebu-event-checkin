@@ -222,7 +222,11 @@
 
         const target = document.querySelector(step.selector);
         if (target) {
-            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            const r = target.getBoundingClientRect();
+            const inView = r.top >= 16 && r.bottom <= window.innerHeight - 16;
+            if (!inView) {
+                target.scrollIntoView({ behavior: 'instant', block: 'center' });
+            }
         }
 
         popover.querySelector('#tour-title').textContent = step.title;
@@ -230,8 +234,13 @@
         popover.querySelector('#tour-progress').textContent = `${currentIndex + 1} / ${steps.length}`;
         popover.querySelector('#tour-next-btn').textContent = currentIndex === steps.length - 1 ? 'Done' : 'Continue';
 
+        // Measure & position synchronously BEFORE revealing so there is ZERO full-width flash!
+        positionCurrent();
         requestAnimationFrame(() => {
-            setTimeout(positionCurrent, 120);
+            if (popover) {
+                popover.style.visibility = 'visible';
+                popover.style.opacity = '1';
+            }
         });
     }
 
@@ -251,9 +260,9 @@
         spotlight = document.createElement('div');
         spotlight.style.cssText = 'position:fixed;z-index:99991;border-radius:14px;box-shadow:0 0 0 9999px rgba(17,19,48,0.52), 0 0 0 2px rgba(255,255,255,0.95);pointer-events:none;transition:all 0.25s cubic-bezier(0.22,1,0.36,1);';
 
-        // Crisp white speech-bubble popover (Brevo style)
+        // Crisp white speech-bubble popover (starts hidden with fixed width to prevent any flash)
         popover = document.createElement('div');
-        popover.style.cssText = 'position:fixed;z-index:99995;background:#ffffff;color:#111330;border:1px solid #E4E2F2;border-radius:18px;padding:20px 22px;box-shadow:0 24px 48px rgba(8,12,84,0.22);font-family:system-ui,-apple-system,sans-serif;transition:top 0.25s ease,left 0.25s ease;';
+        popover.style.cssText = 'position:fixed;z-index:99995;width:340px;max-width:calc(100vw - 32px);opacity:0;visibility:hidden;background:#ffffff;color:#111330;border:1px solid #E4E2F2;border-radius:18px;padding:20px 22px;box-shadow:0 24px 48px rgba(8,12,84,0.22);font-family:system-ui,-apple-system,sans-serif;transition:opacity 0.18s ease,top 0.25s ease,left 0.25s ease;';
         popover.innerHTML = `
             <div id="tour-caret"></div>
             <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
