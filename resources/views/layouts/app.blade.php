@@ -30,6 +30,14 @@
 
                     @auth('staff')
                         <span class="hidden sm:inline-block h-5 w-px bg-slate-200 mx-1"></span>
+                        <a href="{{ route('staff.dashboard') }}"
+                           class="px-3 py-2 rounded-lg transition {{ request()->routeIs('staff.dashboard') ? 'bg-indigo-600 text-white' : 'text-slate-700 hover:bg-slate-100' }}">
+                            Dashboard
+                        </a>
+                        <a href="{{ route('staff.events.index') }}"
+                           class="px-3 py-2 rounded-lg transition {{ request()->routeIs('staff.events.*') ? 'bg-indigo-600 text-white' : 'text-slate-700 hover:bg-slate-100' }}">
+                            Manage Events
+                        </a>
                         <a href="{{ route('staff.checkin.index') }}"
                            class="px-3 py-2 rounded-lg transition {{ request()->routeIs('staff.checkin.*') ? 'bg-indigo-600 text-white' : 'text-indigo-700 bg-indigo-50 hover:bg-indigo-100' }}">
                             Check-in
@@ -72,6 +80,13 @@
             <div class="mb-6 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm text-emerald-900 flex items-start gap-2.5" role="status">
                 <span class="font-bold text-emerald-700">✓</span>
                 <span>{{ session('success') }}</span>
+            </div>
+        @endif
+
+        @if ($errors->hasAny(['registration', 'waitlist']))
+            <div class="mb-6 rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-sm text-rose-900 flex items-start gap-2.5" role="alert">
+                <span class="font-bold text-rose-700">✕</span>
+                <span>{{ $errors->first('registration') ?: $errors->first('waitlist') }}</span>
             </div>
         @endif
 

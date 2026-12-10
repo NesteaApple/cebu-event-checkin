@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Registration;
 use App\Services\QrCodeService;
+use App\Services\RegistrationLifecycleService;
 use App\Services\TicketCodeService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -14,6 +15,7 @@ class TicketController extends Controller
     public function __construct(
         private readonly QrCodeService $qrCodes,
         private readonly TicketCodeService $ticketCodes,
+        private readonly RegistrationLifecycleService $lifecycle,
     ) {}
 
     public function lookupForm(): View
@@ -79,5 +81,22 @@ class TicketController extends Controller
             'qrSvg' => $qrSvg,
             'waitlistPosition' => $registration->waitlistPosition(),
         ]);
+    }
+
+    public function cancel(Request $request, Registration $registration): RedirectResponse
+    {
+        $verified = $request->session()->get('verified_tickets', []);
+
+        if (! in_array($registration->id, $verified, true)) {
+            return redirect()
+                ->route('tickets.lookup.form')
+                ->withErrors(['lookup' => 'Ticket not found.']);
+        }
+
+        $this->lifecycle->cancel($registration, null);
+
+        return redirect()
+            ->route('tickets.show', $registration)
+            ->with('success', 'Your registration has been cancelled and your spot has been freed.');
     }
 }

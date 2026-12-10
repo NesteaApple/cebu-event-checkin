@@ -103,6 +103,19 @@
                     </div>
                 @endif
             </dl>
+
+            @if ($registration->isConfirmed() || $registration->isWaitlisted())
+                <div class="px-6 pb-6 pt-2 border-t border-slate-100">
+                    <form method="POST" action="{{ route('tickets.cancel', $registration) }}"
+                          onsubmit="return confirm('Cancel this registration? Your seat will be released immediately.');">
+                        @csrf
+                        <button type="submit"
+                                class="w-full rounded-xl border border-rose-300 bg-rose-50 px-4 py-2.5 text-sm font-bold text-rose-700 hover:bg-rose-100 transition cursor-pointer">
+                            Cancel My Registration
+                        </button>
+                    </form>
+                </div>
+            @endif
         </div>
 
         <div class="mt-4 flex items-center justify-between text-sm">
