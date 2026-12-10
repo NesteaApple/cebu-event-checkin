@@ -52,13 +52,39 @@
                                         @endif
                                     </td>
                                     <td class="px-4 py-4 whitespace-nowrap">
-                                        <span class="inline-flex items-center rounded-full px-3 py-0.5 text-xs font-bold {{ match($event->status) {
-                                            'published' => 'bg-emerald-50 text-emerald-800 border border-emerald-200/70',
-                                            'draft' => 'bg-slate-100 text-slate-700',
-                                            default => 'bg-rose-50 text-rose-800',
-                                        } }}">
-                                            {{ ucfirst($event->status) }}
-                                        </span>
+                                        @php
+                                            $ended = $event->hasEnded();
+                                            $full = $event->active_count >= $event->capacity;
+                                        @endphp
+                                        <div class="flex flex-wrap items-center gap-1.5">
+                                            <span class="inline-flex items-center rounded-full px-3 py-0.5 text-xs font-bold {{ match($event->status) {
+                                                'published' => 'bg-emerald-50 text-emerald-800 border border-emerald-200/70',
+                                                'draft' => 'bg-slate-100 text-slate-700',
+                                                default => 'bg-rose-50 text-rose-800 border border-rose-200/70',
+                                            } }}">
+                                                {{ ucfirst($event->status) }}
+                                            </span>
+                                            @if ($event->status === 'published')
+                                                @if ($ended)
+                                                    <span class="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-slate-600">
+                                                        Ended
+                                                    </span>
+                                                @elseif ($full)
+                                                    <span class="inline-flex items-center rounded-full bg-amber-50 border border-amber-200/80 px-2.5 py-0.5 text-[11px] font-bold text-amber-800">
+                                                        Full · Waitlist
+                                                    </span>
+                                                @else
+                                                    <span class="inline-flex items-center gap-1 rounded-full bg-[#F0EEFF] px-2.5 py-0.5 text-[11px] font-bold text-[#4B42E8]">
+                                                        <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                                                        Open
+                                                    </span>
+                                                @endif
+                                            @elseif ($event->status === 'draft')
+                                                <span class="text-[11px] font-medium text-[#8C8FAE]">Hidden</span>
+                                            @else
+                                                <span class="text-[11px] font-medium text-rose-600">Reg. stopped</span>
+                                            @endif
+                                        </div>
                                     </td>
                                     <td class="px-5 py-4 text-right whitespace-nowrap">
                                         <div class="inline-flex flex-wrap items-center justify-end gap-1.5">

@@ -436,56 +436,112 @@
             return;
         }
 
+        if (cameraRunning) {
+            await stopCamera();
+        }
+
         cameraError.classList.add('hidden');
         cameraWrapper.classList.remove('hidden');
         cameraStatus.textContent = 'Starting camera...';
 
+        const scannerConfig = {
+            fps: 10,
+            qrbox: (viewfinderWidth, viewfinderHeight) => {
+                const edge = Math.floor(Math.min(viewfinderWidth, viewfinderHeight) * 0.72);
+                const size = Math.max(150, Math.min(240, edge));
+                return { width: size, height: size };
+            },
+        };
+
+        const onScanSuccess = async (decodedText) => {
+            if (scanPaused) return;
+            scanPaused = true;
+            cameraStatus.textContent = 'QR detected! Checking ticket...';
+
+            try {
+                await submitTicketCode(decodedText.trim());
+            } catch (_) {
+                renderResult({
+                    color: 'red',
+                    headline: 'Network error',
+                    detail: 'Could not reach server. Try again or enter code manually.',
+                    ticket_code: decodedText.trim(),
+                });
+            }
+
+            if (cameraCountdown) {
+                cameraCountdown.textContent = 'Ready for next scan in 2 seconds...';
+                cameraCountdown.classList.remove('hidden');
+            }
+
+            setTimeout(() => {
+                if (!cameraRunning) return;
+                scanPaused = false;
+                if (cameraCountdown) cameraCountdown.classList.add('hidden');
+                cameraStatus.textContent = 'Camera active — ready for the next QR code.';
+            }, 2000);
+        };
+
+        // Build ordered camera candidates:
+        // 1) Prefer phone rear camera first, then fall back to any available laptop/desktop webcam.
+        const candidates = [];
         try {
-            html5QrCode = new window.Html5Qrcode('qr-reader');
-            await html5QrCode.start(
-                { facingMode: 'environment' },
-                { fps: 10, qrbox: { width: 240, height: 240 } },
-                async (decodedText) => {
-                    if (scanPaused) return;
-                    scanPaused = true;
-                    cameraStatus.textContent = 'QR detected! Checking ticket...';
-
-                    try {
-                        await submitTicketCode(decodedText.trim());
-                    } catch (_) {
-                        renderResult({
-                            color: 'red',
-                            headline: 'Network error',
-                            detail: 'Could not reach server. Try again or enter code manually.',
-                            ticket_code: decodedText.trim(),
-                        });
+            const devices = await window.Html5Qrcode.getCameras();
+            if (Array.isArray(devices) && devices.length > 0) {
+                const rear = devices.find((d) => /back|rear|environment/i.test(d.label || ''));
+                if (rear) candidates.push(rear.id);
+                for (const device of devices) {
+                    if (!rear || device.id !== rear.id) {
+                        candidates.push(device.id);
                     }
+                }
+            }
+        } catch (_) {
+            // Permission not granted yet or getCameras unsupported; fall back to facingMode constraints.
+        }
+        candidates.push({ facingMode: 'environment' }, { facingMode: 'user' });
 
-                    if (cameraCountdown) {
-                        cameraCountdown.textContent = 'Ready for next scan in 2 seconds...';
-                        cameraCountdown.classList.remove('hidden');
+        let lastError = null;
+        let started = false;
+
+        for (const candidate of candidates) {
+            try {
+                html5QrCode = new window.Html5Qrcode('qr-reader');
+                await html5QrCode.start(candidate, scannerConfig, onScanSuccess, () => {});
+                started = true;
+                break;
+            } catch (err) {
+                lastError = err;
+                try {
+                    if (html5QrCode) {
+                        await html5QrCode.clear();
                     }
+                } catch (_) {}
+                html5QrCode = null;
+            }
+        }
 
-                    setTimeout(() => {
-                        if (!cameraRunning) return;
-                        scanPaused = false;
-                        if (cameraCountdown) cameraCountdown.classList.add('hidden');
-                        cameraStatus.textContent = 'Camera active — ready for the next QR code.';
-                    }, 2000);
-                },
-                () => {}
-            );
-
+        if (started) {
             cameraRunning = true;
             toggleCameraBtn.querySelector('span').textContent = 'Stop Camera';
             toggleCameraBtn.className = 'btn-lift inline-flex items-center gap-2 rounded-full bg-rose-600 px-5 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-rose-700 shadow-xs cursor-pointer';
             cameraStatus.textContent = 'Camera active — point at a QR ticket to check in.';
-        } catch (err) {
-            cameraWrapper.classList.add('hidden');
-            cameraError.textContent = 'Could not access camera (check browser permissions or HTTPS). You can still use manual code entry below.';
-            cameraError.classList.remove('hidden');
-            cameraStatus.textContent = 'Camera unavailable — manual entry is ready below.';
+            return;
         }
+
+        cameraWrapper.classList.add('hidden');
+        const msg = String(lastError?.message || lastError || '');
+        if (/NotAllowedError|Permission denied/i.test(msg)) {
+            cameraError.textContent = 'Camera permission was denied in your browser. Allow camera access in the address bar, or use manual entry below.';
+        } else if (/NotReadableError|TrackStartError|in use|Could not start video/i.test(msg)) {
+            cameraError.textContent = 'Your camera appears busy in another app or browser tab. Close the other camera app and try again, or use manual entry below.';
+        } else if (/NotFoundError|Requested device not found/i.test(msg)) {
+            cameraError.textContent = 'No camera was detected on this device. You can use manual ticket entry or a USB scanner below.';
+        } else {
+            cameraError.textContent = 'Could not start camera on this device. Check browser permissions or use manual code entry below.';
+        }
+        cameraError.classList.remove('hidden');
+        cameraStatus.textContent = 'Camera unavailable — manual entry is ready below.';
     }
 
     if (toggleCameraBtn) {

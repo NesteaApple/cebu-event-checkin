@@ -19,7 +19,8 @@ class CheckInController extends Controller
 
     public function index(Request $request): View
     {
-        $events = Event::orderByRaw("CASE WHEN status = 'published' THEN 0 ELSE 1 END")
+        $events = Event::where('status', '!=', Event::STATUS_DRAFT)
+            ->orderByRaw("CASE WHEN status = 'published' THEN 0 ELSE 1 END")
             ->orderBy('starts_at')
             ->get();
 
