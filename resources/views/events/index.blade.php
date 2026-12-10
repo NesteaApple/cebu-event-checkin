@@ -59,7 +59,7 @@
                 <p class="text-[#64678A] font-medium">No upcoming events right now. Please check back soon!</p>
             </div>
         @else
-            <div class="grid gap-5 sm:grid-cols-2" data-tour="events-grid">
+            <div class="stagger-grid grid gap-5 sm:grid-cols-2" data-tour="events-grid">
                 @foreach ($upcomingEvents as $event)
                     @php
                         $spotsLeft = max(0, $event->capacity - $event->active_count);
@@ -127,8 +127,9 @@
                         <div class="mt-5 pt-4 border-t border-[#F0EEF9] flex items-center justify-between gap-3">
                             <span class="text-xs font-semibold text-[#64678A]">{{ $isFull ? 'Waitlist Open' : 'Free QR Pass' }}</span>
                             <a href="{{ route('events.show', $event) }}"
-                               class="inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-bold transition {{ $isFull ? 'bg-amber-50 border border-amber-300 text-amber-900 hover:bg-amber-100' : 'bg-[#4B42E8] text-white hover:bg-[#3D34D6] shadow-xs' }}">
-                                {{ $isFull ? 'Full · Join Waitlist' : 'Register Now' }}
+                               class="btn-lift inline-flex items-center justify-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-bold {{ $isFull ? 'bg-amber-50 border border-amber-300 text-amber-900 hover:bg-amber-100' : 'bg-[#4B42E8] text-white hover:bg-[#3D34D6] shadow-xs' }}">
+                                <span>{{ $isFull ? 'Full · Join Waitlist' : 'Register Now' }}</span>
+                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                             </a>
                         </div>
                     </article>

@@ -24,9 +24,13 @@ class AttendeeController extends Controller
 
     public function redirectToDefault(): RedirectResponse
     {
-        $defaultEvent = Event::orderByRaw("CASE WHEN status = 'published' THEN 0 ELSE 1 END")
+        $now = now('Asia/Manila');
+
+        $defaultEvent = Event::where('ends_at', '>=', $now)
+            ->orderByRaw("CASE WHEN status = 'published' THEN 0 ELSE 1 END")
             ->orderBy('starts_at')
-            ->first();
+            ->first()
+            ?? Event::orderByDesc('starts_at')->first();
 
         abort_if(! $defaultEvent, 404, 'No events found.');
 

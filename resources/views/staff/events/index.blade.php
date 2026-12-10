@@ -13,8 +13,9 @@
             </div>
             <a href="{{ route('staff.events.create') }}"
                data-tour="create-event-btn"
-               class="inline-flex items-center justify-center rounded-full bg-[#4B42E8] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#3D34D6] shadow-xs transition">
-                + Create Event
+               class="btn-lift inline-flex items-center justify-center gap-2 rounded-full bg-[#4B42E8] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#3D34D6] shadow-xs">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+                <span>Create Event</span>
             </a>
         </div>
 

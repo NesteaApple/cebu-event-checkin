@@ -110,6 +110,15 @@
                 });
             }
 
+            if (document.querySelector('[data-tour="sidebar-staff"]')) {
+                steps.push({
+                    selector: '[data-tour="sidebar-staff"]',
+                    title: 'Manage Organizer & Door Staff accounts',
+                    body: 'Create new staff accounts with bcrypt-hashed passwords. Organizers get full management access while Door Staff accounts are restricted to door check-in.',
+                    placement: 'right',
+                });
+            }
+
             if (document.querySelector('[data-tour="sidebar-audit"]')) {
                 steps.push({
                     selector: '[data-tour="sidebar-audit"]',

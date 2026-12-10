@@ -4,35 +4,45 @@
 
 @section('content')
     <div class="space-y-6">
-        {{-- Header & Event Switcher --}}
-        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+        {{-- Clean Header + Single-Row Action Toolbar (No Orphan Wrapping) --}}
+        <div class="space-y-4">
             <div>
-                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#111330]">Attendee List</h1>
+                <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#111330]">Attendee List</h1>
                 <p class="mt-1 text-sm text-[#64678A]">
                     {{ $event->title }} · {{ $event->formattedDate() }} ({{ $event->formattedTimeRange() }})
                 </p>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2">
-                <select aria-label="Switch event"
-                        onchange="window.location.href = this.value"
-                        class="rounded-full border border-[#E4E2F2] bg-white px-4 py-2 text-sm font-bold text-[#111330] focus:outline-none focus:ring-2 focus:ring-[#4B42E8]">
-                    @foreach ($events as $ev)
-                        <option value="{{ route('staff.attendees.index', $ev) }}" @selected($ev->id === $event->id)>
-                            {{ $ev->title }}
-                        </option>
-                    @endforeach
-                </select>
-                @if (auth('staff')->user()->isOrganizer())
-                    <a href="{{ route('staff.attendees.export', $event) }}"
-                       class="rounded-full bg-[#E6E3FA] px-4 py-2 text-sm font-bold text-[#080C54] hover:bg-[#D7D3F5] transition">
-                        Export CSV
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-3xl border border-[#E4E2F2] bg-white p-3.5 shadow-2xs">
+                <div class="flex items-center gap-2.5 flex-1 min-w-0">
+                    <span class="hidden sm:inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#E6E3FA] text-[#4B42E8]">
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                    </span>
+                    <select aria-label="Switch event"
+                            onchange="window.location.href = this.value"
+                            class="w-full sm:max-w-sm rounded-full border border-[#E4E2F2] bg-[#FAF9FE] px-4 py-2 text-sm font-bold text-[#111330] focus:outline-none focus:ring-2 focus:ring-[#4B42E8]">
+                        @foreach ($events as $ev)
+                            <option value="{{ route('staff.attendees.index', $ev) }}" @selected($ev->id === $event->id)>
+                                {{ $ev->title }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    @if (auth('staff')->user()->isOrganizer())
+                        <a href="{{ route('staff.attendees.export', $event) }}"
+                           class="btn-lift flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-full bg-[#E6E3FA] px-4 py-2 text-xs sm:text-sm font-bold text-[#080C54] hover:bg-[#D7D3F5] whitespace-nowrap">
+                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            <span>Export CSV</span>
+                        </a>
+                    @endif
+                    <a href="{{ route('staff.checkin.index', ['event_id' => $event->id]) }}"
+                       class="btn-lift flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-full bg-[#4B42E8] px-4 py-2 text-xs sm:text-sm font-bold text-white hover:bg-[#3D34D6] shadow-xs whitespace-nowrap">
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M9 12l2 2 4-4"/></svg>
+                        <span>Open Check-in</span>
                     </a>
-                @endif
-                <a href="{{ route('staff.checkin.index', ['event_id' => $event->id]) }}"
-                   class="rounded-full bg-[#4B42E8] px-4 py-2 text-sm font-bold text-white hover:bg-[#3D34D6] transition">
-                    Open Check-in
-                </a>
+                </div>
             </div>
         </div>
 

@@ -11,13 +11,20 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-[#F3F2FA] text-[#111330] antialiased flex flex-col md:flex-row overflow-x-hidden selection:bg-[#E6E3FA] selection:text-[#080C54]">
-    {{-- Brevo-style Fixed Left Sidebar (Desktop) + Clean Top Bar (Mobile) --}}
+    @php
+        $staffUser = auth('staff')->user();
+        $displayName = trim(preg_replace('/\s*\([^)]*\)\s*/', '', $staffUser->name));
+        $nameParts = preg_split('/\s+/', $displayName);
+        $initials = strtoupper(substr($nameParts[0] ?? 'S', 0, 1) . substr($nameParts[1] ?? '', 0, 1));
+    @endphp
+
+    {{-- Brevo-style Fixed Left Sidebar (Desktop) + Clean Drawer (Mobile) --}}
     <aside class="bg-white border-b md:border-b-0 md:border-r border-[#E4E2F2] md:w-64 md:min-h-screen md:sticky md:top-0 md:h-screen flex flex-col justify-between shrink-0 z-30">
-        <div>
+        <div class="flex flex-col flex-1 min-h-0">
             {{-- Brand + Mobile Toggle --}}
-            <div class="px-5 h-16 flex items-center justify-between border-b border-[#F0EEF9]">
-                <a href="{{ route('staff.dashboard') }}" class="flex items-center gap-2.5 tracking-tight">
-                    <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#080C54] text-white shadow-xs">
+            <div class="px-5 h-16 flex items-center justify-between border-b border-[#F0EEF9] shrink-0">
+                <a href="{{ route('staff.dashboard') }}" class="flex items-center gap-2.5 tracking-tight group">
+                    <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#080C54] text-white shadow-xs group-hover:bg-[#4B42E8] transition">
                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <rect x="3" y="3" width="7" height="7" rx="1.5"/>
                             <rect x="14" y="3" width="7" height="7" rx="1.5"/>
@@ -26,13 +33,13 @@
                         </svg>
                     </span>
                     <div>
-                        <div class="text-sm font-extrabold text-[#111330] leading-tight">Cebu Events</div>
-                        <div class="text-[11px] font-semibold text-[#64678A]">Staff Console</div>
+                        <div class="text-sm font-bold text-[#111330] leading-tight">Cebu Events</div>
+                        <div class="text-[11px] font-medium text-[#64678A]">Staff Console</div>
                     </div>
                 </a>
 
                 <button type="button" id="staff-mobile-toggle" aria-label="Toggle staff menu"
-                        class="md:hidden inline-flex items-center justify-center rounded-full border border-[#E4E2F2] p-2 text-[#111330] hover:bg-[#F3F2FA] cursor-pointer">
+                        class="md:hidden inline-flex items-center justify-center rounded-full border border-[#E4E2F2] p-2 text-[#111330] hover:bg-[#F3F2FA] transition cursor-pointer">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                         <path d="M4 7h16M4 12h16M4 17h16"/>
                     </svg>
@@ -40,7 +47,7 @@
             </div>
 
             {{-- Navigation Links --}}
-            <nav id="staff-sidebar-nav" class="hidden md:block p-3 space-y-1 text-sm font-semibold">
+            <nav id="staff-sidebar-nav" class="hidden md:flex md:flex-col flex-1 overflow-y-auto p-3.5 space-y-1 text-sm font-semibold">
                 <a href="{{ route('staff.dashboard') }}"
                    data-tour="sidebar-dashboard"
                    class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('staff.dashboard') ? 'bg-[#E6E3FA] text-[#080C54]' : 'text-[#4B4E6D] hover:bg-[#F3F2FA] hover:text-[#111330]' }}">
@@ -62,8 +69,8 @@
                     <span>Attendees</span>
                 </a>
 
-                @if (auth('staff')->user()->isOrganizer())
-                    <div class="pt-3 pb-1 px-3.5 text-[11px] font-bold uppercase tracking-wider text-[#8C8FAE]">Organizer</div>
+                @if ($staffUser->isOrganizer())
+                    <div class="pt-4 pb-1 px-3.5 text-[11px] font-bold uppercase tracking-wider text-[#8C8FAE]">Organizer</div>
 
                     <a href="{{ route('staff.events.index') }}"
                        data-tour="sidebar-events"
@@ -87,61 +94,78 @@
                     </a>
                 @endif
 
-                <div class="pt-3 mt-3 border-t border-[#F0EEF9] space-y-1">
-                    <a href="{{ route('events.index') }}"
-                       class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-xs font-semibold text-[#64678A] hover:bg-[#F3F2FA] hover:text-[#111330]">
-                        <span>↗ Public Events Page</span>
-                    </a>
+                <div class="pt-4 mt-auto border-t border-[#F0EEF9] space-y-1">
                     <button type="button" data-start-tour
-                            class="w-full text-left flex items-center gap-3 px-3.5 py-2 rounded-xl text-xs font-semibold text-[#4B42E8] hover:bg-[#F3F2FA] cursor-pointer">
-                        <span>? Take a Product Tour</span>
+                            class="w-full text-left flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-[#4B42E8] hover:bg-[#F3F2FA] transition cursor-pointer">
+                        <span class="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#E6E3FA] text-[10px] font-bold">?</span>
+                        <span>Take a Product Tour</span>
                     </button>
+                    <a href="{{ route('events.index') }}"
+                       class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-medium text-[#64678A] hover:bg-[#F3F2FA] hover:text-[#111330] transition">
+                        <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                        <span>View public site</span>
+                    </a>
                 </div>
 
-                {{-- Mobile Sign Out --}}
-                <div class="md:hidden pt-2 border-t border-[#F0EEF9]">
-                    <form method="POST" action="{{ route('staff.logout') }}">
-                        @csrf
-                        <button type="submit" class="w-full text-left px-3.5 py-2.5 rounded-xl text-rose-700 hover:bg-rose-50 font-semibold cursor-pointer">
-                            Sign Out ({{ auth('staff')->user()->name }})
-                        </button>
-                    </form>
+                {{-- Mobile Profile & Sign Out --}}
+                <div class="md:hidden pt-3 mt-2 border-t border-[#F0EEF9]">
+                    <div class="flex items-center justify-between gap-3 px-2 py-2">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#080C54] text-white text-xs font-bold">{{ $initials }}</span>
+                            <div class="min-w-0">
+                                <div class="text-xs font-bold text-[#111330] truncate">{{ $displayName }}</div>
+                                <div class="text-[11px] font-semibold text-[#64678A] uppercase">{{ str_replace('_', ' ', $staffUser->role) }}</div>
+                            </div>
+                        </div>
+                        <form method="POST" action="{{ route('staff.logout') }}">
+                            @csrf
+                            <button type="submit" class="rounded-full border border-rose-200 bg-rose-50 px-3.5 py-1.5 text-xs font-bold text-rose-700 whitespace-nowrap cursor-pointer">
+                                Sign out
+                            </button>
+                        </form>
+                    </div>
                 </div>
             </nav>
         </div>
 
-        {{-- Bottom Profile Card (Desktop) --}}
-        <div class="hidden md:block p-4 border-t border-[#F0EEF9] bg-[#FAF9FE]">
-            <div class="flex items-center justify-between gap-2">
-                <div class="min-w-0">
-                    <div class="text-xs font-bold text-[#111330] truncate">{{ auth('staff')->user()->name }}</div>
-                    <span class="mt-0.5 inline-flex rounded-full bg-[#E6E3FA] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#1E1B5E]">
-                        {{ str_replace('_', ' ', auth('staff')->user()->role) }}
+        {{-- Refined Desktop Profile Card (No Truncation, Clean Full-Width Sign Out) --}}
+        <div class="hidden md:block p-4 border-t border-[#F0EEF9] bg-[#FAF9FE] space-y-3">
+            <div class="flex items-center gap-3">
+                <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#080C54] text-white text-xs font-bold shadow-2xs">
+                    {{ $initials }}
+                </span>
+                <div class="min-w-0 flex-1">
+                    <div class="text-sm font-bold text-[#111330] truncate" title="{{ $staffUser->name }}">{{ $displayName }}</div>
+                    <span class="mt-0.5 inline-flex items-center gap-1 rounded-full bg-[#E6E3FA] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#1E1B5E]">
+                        <span class="h-1.5 w-1.5 rounded-full bg-[#4B42E8]"></span>
+                        {{ str_replace('_', ' ', $staffUser->role) }}
                     </span>
                 </div>
-                <form method="POST" action="{{ route('staff.logout') }}">
-                    @csrf
-                    <button type="submit" title="Sign Out"
-                            class="rounded-full border border-[#E4E2F2] bg-white px-3 py-1.5 text-xs font-semibold text-[#64678A] hover:text-rose-700 hover:border-rose-200 hover:bg-rose-50 transition cursor-pointer">
-                        Sign out
-                    </button>
-                </form>
             </div>
+
+            <form method="POST" action="{{ route('staff.logout') }}">
+                @csrf
+                <button type="submit"
+                        class="btn-lift w-full inline-flex items-center justify-center gap-2 rounded-full border border-[#E4E2F2] bg-white px-4 py-2 text-xs font-bold text-[#4B4E6D] hover:text-rose-700 hover:border-rose-200 hover:bg-rose-50 whitespace-nowrap cursor-pointer">
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    <span>Sign out</span>
+                </button>
+            </form>
         </div>
     </aside>
 
-    {{-- Main Staff Workspace --}}
+    {{-- Main Staff Workspace (Smooth Page-Enter Transition) --}}
     <div class="flex-1 min-w-0 flex flex-col">
-        <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-8 py-6 sm:py-8">
+        <main class="page-enter flex-1 max-w-6xl w-full mx-auto px-4 sm:px-8 py-6 sm:py-9">
             @if (session('success'))
-                <div class="mb-6 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3.5 text-sm text-emerald-950 flex items-start gap-2.5 shadow-2xs" role="status">
+                <div class="pop-in mb-6 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3.5 text-sm text-emerald-950 flex items-start gap-2.5 shadow-2xs" role="status">
                     <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white text-xs font-bold">✓</span>
                     <span class="font-medium">{{ session('success') }}</span>
                 </div>
             @endif
 
             @if ($errors->hasAny(['registration', 'waitlist']))
-                <div class="mb-6 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3.5 text-sm text-rose-950 flex items-start gap-2.5 shadow-2xs" role="alert">
+                <div class="pop-in mb-6 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3.5 text-sm text-rose-950 flex items-start gap-2.5 shadow-2xs" role="alert">
                     <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-rose-600 text-white text-xs font-bold">✕</span>
                     <span class="font-medium">{{ $errors->first('registration') ?: $errors->first('waitlist') }}</span>
                 </div>

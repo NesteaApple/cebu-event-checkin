@@ -102,7 +102,7 @@
     {{-- Optional Full-Bleed Midnight Navy Hero Slot --}}
     @yield('hero')
 
-    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <main class="page-enter flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
         @if (session('success'))
             <div class="mb-6 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3.5 text-sm text-emerald-950 flex items-start gap-2.5 shadow-2xs" role="status">
                 <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white text-xs font-bold">✓</span>
