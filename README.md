@@ -6,6 +6,7 @@ A mobile-first web application where event organizers create free community even
 **Timezone:** Cebu local time (`Asia/Manila`, UTC+8) · 12-hour AM/PM display
 **Live Deployed URL:** https://cebu-event-checkin.onrender.com
 **GitHub Repository:** https://github.com/NesteaApple/cebu-event-checkin
+**Demo Video (4:19, 1080p + Captions):** https://drive.google.com/drive/folders/1Y79ApvMBMzgbrd3iDXcfBj810quEnmTh?usp=sharing
 
 ---
 
